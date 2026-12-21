@@ -29,8 +29,8 @@ curl -s https://michigan.adultfostercare.net/index.html | grep -o 'static/js/mai
 # Watch CI/deploy status
 gh run list --limit 5
 
-# Check DNS
-nslookup ph.adultfostercare.net 8.8.8.8
+# Check the live site's DNS
+nslookup michigan.adultfostercare.net 8.8.8.8
 ```
 
 ## What Claude Remembers Across Sessions
