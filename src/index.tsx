@@ -2,6 +2,7 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './index.css';
 import App from './App';
+import { applyTeamFlag } from './analytics';
 import * as Sentry from '@sentry/react';
 import posthog from 'posthog-js';
 import { getCLS, getFID, getLCP, getFCP, getTTFB } from 'web-vitals';
@@ -36,6 +37,7 @@ if (process.env.REACT_APP_POSTHOG_KEY) {
     ui_host: 'https://app.posthog.com',
     capture_pageview: true,
   });
+  applyTeamFlag(window.location.search);
   console.log('✓ PostHog initialized');
 } else {
   console.warn('⚠ PostHog key not found - add to .env.local');
