@@ -2,10 +2,12 @@ import React, { useState } from 'react';
 import { LucideIcon, AlertTriangle, CheckCircle, Clock, DollarSign, Users, FileText, Shield, Home, Building, Building2, Warehouse, ArrowRight, TrendingUp, Minus, Scale, BookOpen, UserCheck, ClipboardList, GraduationCap, Stethoscope, Bell, UserPlus, Shirt, Tag, Bed, Accessibility } from 'lucide-react';
 import ManualGuidance from './ManualGuidance';
 import ManualUpdates from './ManualUpdates';
+import RuleLinks from './RuleLinks';
 import SourceDocuments from './SourceDocuments';
 import ViewNav from './ViewNav';
 import { useHashView } from './useHashView';
 import { GuidanceTopic, MANUAL_EDITION, MANUAL_URL, RULESET_URL } from '../data/manual';
+import { previousRuleLinks, rulesetLinks } from '../data/rulePages';
 
 type FacilityType = 'family' | 'small' | 'large' | 'congregate';
 
@@ -16,7 +18,6 @@ interface RuleCard {
   oldRule: string;
   oldRuleUrl: string;
   newRule: string;
-  newRuleUrl: string;
   oldText: string;
   newText: string;
   impact: 'high' | 'medium' | 'beneficial' | 'none';
@@ -91,7 +92,6 @@ const AFCRulesInfographic = () => {
         oldRule: "No equivalent",
         oldRuleUrl: "/family_home_rules.pdf",
         newRule: "R 400.627(1)-(2)",
-        newRuleUrl: "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bchs/Folder1/AFC-Ruleset-Final.pdf",
         oldText: "No licensee training requirement in the family home rules",
         newText: "Licensees and administrators must complete the department's AFC New Provider Training within 6 months of the initial license or of being hired. Anyone with proof of completing it before does not repeat it. 16 hours of annual training (or 6 college credit hours, or a mix) is also required.",
         impact: "high",
@@ -109,7 +109,6 @@ const AFCRulesInfographic = () => {
         oldRule: "R 400.1438",
         oldRuleUrl: "/family_home_rules.pdf",
         newRule: "R 400.619",
-        newRuleUrl: "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bchs/Folder1/AFC-Ruleset-Final.pdf",
         oldText: "Required evacuation plan, posted procedures, 4 fire drills/year (2 during sleeping hours), and staff/resident familiarity",
         newText: "Written plan covering fire, medical, weather, extended utility outage and other emergencies, including where residents will receive care if the facility can't be used, plus a written fire safety plan. Staff are trained on hire and retrained quarterly. The plan is practiced at least once a quarter on each shift (7am-3pm, 3pm-11pm, 11pm-7am). Training and practice records are kept 2 years.",
         impact: "high",
@@ -127,7 +126,6 @@ const AFCRulesInfographic = () => {
         oldRule: "R 400.1404",
         oldRuleUrl: "/family_home_rules.pdf",
         newRule: "R 400.617(1)(i), R 400.639(1)(i), R 400.701(1), (3)",
-        newRuleUrl: "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bchs/Folder1/AFC-Ruleset-Final.pdf",
         oldText: "No specific written personnel policy requirements for family homes",
         newText: "Family homes that employ staff must keep written personnel policies and procedures, and each staff record must show that the person received the policies and a job description. LARA's Key Highlights list the R 400.701 policies for these homes: mandatory reporting, prohibited practices, confidentiality, training, resident rights, and how the act and rules are reviewed with staff. Family homes with no staff are excluded.",
         impact: "high",
@@ -145,7 +143,6 @@ const AFCRulesInfographic = () => {
         oldRule: "R 400.1437",
         oldRuleUrl: "/family_home_rules.pdf",
         newRule: "R 400.727(6)-(7)",
-        newRuleUrl: "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bchs/Folder1/AFC-Ruleset-Final.pdf",
         oldText: "At least 1 single-station smoke detector between sleeping areas and the rest of the home, on each occupied floor, in the basement, and near flame- or heat-producing equipment",
         newText: "For new construction, conversions, or changes of license type, smoke alarms must be powered by the building's electrical system, or be a wireless system that meets NFPA 72 (2019 edition, section 29.10.8.1 et seq.). Applies to family homes and small group homes with 6 or fewer residents licensed after March 27, 1980.",
         impact: "high",
@@ -164,7 +161,6 @@ const AFCRulesInfographic = () => {
         oldRule: "No equivalent",
         oldRuleUrl: "/family_home_rules.pdf",
         newRule: "R 400.639(1)-(3)",
-        newRuleUrl: "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bchs/Folder1/AFC-Ruleset-Final.pdf",
         oldText: "The family home rules had no staff record requirement",
         newText: "If you employ staff, each record must contain: name, address, phone and Social Security number; any professional license; driver's license if they transport residents; proof of age; experience, education and training; at least 2 reference checks; employment dates; health information; and proof they received personnel policies and a job description. Keep records 2 years after employment ends, and daily work schedules 90 days.",
         impact: "medium",
@@ -182,7 +178,6 @@ const AFCRulesInfographic = () => {
         oldRule: "No written policy required",
         oldRuleUrl: "/family_home_rules.pdf",
         newRule: "R 400.687(1)",
-        newRuleUrl: "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bchs/Folder1/AFC-Ruleset-Final.pdf",
         oldText: "No formal written admission and discharge policy required for family homes",
         newText: "Must have written admission and discharge policy; policy must be made available to residents and their designated representatives",
         impact: "medium",
@@ -200,7 +195,6 @@ const AFCRulesInfographic = () => {
         oldRule: "No written policy required",
         oldRuleUrl: "/family_home_rules.pdf",
         newRule: "R 400.687(3), R 400.613(3)",
-        newRuleUrl: "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bchs/Folder1/AFC-Ruleset-Final.pdf",
         oldText: "Residents had the right to receive visitors at reasonable times, but no written visitation policy was required",
         newText: "Written visitation policy required, including whether overnight visitors are allowed. A roommate must consent to an overnight visitor in a semi-private room. An overnight visitor counts as an occupant, and total occupants can't be more than 6 over the licensed capacity.",
         impact: "medium",
@@ -218,7 +212,6 @@ const AFCRulesInfographic = () => {
         oldRule: "R 400.1439",
         oldRuleUrl: "/family_home_rules.pdf",
         newRule: "R 400.725(5)",
-        newRuleUrl: "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bchs/Folder1/AFC-Ruleset-Final.pdf",
         oldText: "At least 1 ramp at a primary exit from the first floor for homes with residents who regularly require wheelchairs",
         newText: "Homes with residents who regularly require wheelchairs must have ramps at 2 approved means of egress from the first floor. A ramp isn't needed where the exit door is level with the walkway. Ramps built on or after November 3, 2025 must also comply with R 400.647(10).",
         impact: "medium",
@@ -235,7 +228,6 @@ const AFCRulesInfographic = () => {
         oldRule: "R 400.1420",
         oldRuleUrl: "/family_home_rules.pdf",
         newRule: "R 400.677(1)-(3)",
-        newRuleUrl: "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bchs/Folder1/AFC-Ruleset-Final.pdf",
         oldText: "Opportunity for daily bathing, shaving, grooming and laundering clothes; no list of supplies",
         newText: "Residents must be offered daily bathing or showering, shaving, oral care, grooming and peri-care, and must bathe at least weekly. These supplies must be available: deodorant, feminine hygiene products, razors and shaving cream, shampoo, soap, toothpaste, toothbrushes and toilet paper. Licensees must help residents get clothing that fits, is clean and suits the season.",
         impact: "medium",
@@ -253,7 +245,6 @@ const AFCRulesInfographic = () => {
         oldRule: "R 400.1419 (legacy)",
         oldRuleUrl: "/family_home_rules.pdf",
         newRule: "R 400.663",
-        newRuleUrl: "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bchs/Folder1/AFC-Ruleset-Final.pdf",
         oldText: "3 meals/day, ≤14 hours between evening and morning meal; menus required only upon departmental direction; older USDA/RDA-era nutrition references; special diets prescribed by physician only",
         newText: "DGA 2020–2025 standard adopted; weekly written/posted menus required; substitutions documented; menu records (incl. special diets) kept 90 days; prescribed diets accepted from appropriately licensed health care professional",
         impact: "medium",
@@ -271,7 +262,6 @@ const AFCRulesInfographic = () => {
         oldRule: "R 400.1419(2), R 400.1425 (legacy)",
         oldRuleUrl: "/family_home_rules.pdf",
         newRule: "R 400.665",
-        newRuleUrl: "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bchs/Folder1/AFC-Ruleset-Final.pdf",
         oldText: "General food safety: proper preparation, serving, sanitation, and safety required",
         newText: "Cold food at 40°F or below and hot food at 140°F or above; thermometers in refrigerators and freezers. Food removed from its original packaging must be labeled with the opened or prepared date and a discard date. Perishable food must be discarded within 7 days, counting the opening or preparation day as day 1. If a resident has a known allergy, the label must say the food contains that allergen. Utensils and equipment must be air dried after each use.",
         impact: "medium",
@@ -289,7 +279,6 @@ const AFCRulesInfographic = () => {
         oldRule: "No equivalent",
         oldRuleUrl: "/family_home_rules.pdf",
         newRule: "R 400.629(5)-(7)",
-        newRuleUrl: "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bchs/Folder1/AFC-Ruleset-Final.pdf",
         oldText: "The family home rules did not list training topics for staff",
         newText: "Direct care staff must be trained and competent in 9 areas before doing those tasks on their own: reporting requirements; first aid; CPR with a hands-on demonstration; personal care, supervision and protection; resident rights; safety and fire prevention; preventing and containing communicable diseases; food safety; nutrition and special diets. Training must be documented in each staff record.",
         impact: "medium",
@@ -308,7 +297,6 @@ const AFCRulesInfographic = () => {
         oldRule: "R 400.1405(3)",
         oldRuleUrl: "/family_home_rules.pdf",
         newRule: "R 400.631(5)",
-        newRuleUrl: "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bchs/Folder1/AFC-Ruleset-Final.pdf",
         oldText: "Licensee and each responsible person had to show they were free from communicable tuberculosis, verified every 3 years",
         newText: "Instead of required TB tests, licensees must document a baseline screening for communicable diseases and any records of illness on hiring. Staff may have direct contact with residents or food only when noninfectious or with proper precautions.",
         impact: "beneficial",
@@ -326,7 +314,6 @@ const AFCRulesInfographic = () => {
         oldRule: "Staff must be 18+",
         oldRuleUrl: "/family_home_rules.pdf",
         newRule: "R 400.629(2)",
-        newRuleUrl: "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bchs/Folder1/AFC-Ruleset-Final.pdf",
         oldText: "All direct care staff must be 18 years or older",
         newText: "16- and 17-year-olds may be direct care staff and count toward the ratio if: a fully trained direct care staff member who is at least 18 directly supervises them on site; they don't transport residents or give medication; they meet all training requirements for their duties; and a parent consents to the background check.",
         impact: "beneficial",
@@ -344,7 +331,6 @@ const AFCRulesInfographic = () => {
         oldRule: "Licensee must provide furnishings",
         oldRuleUrl: "/family_home_rules.pdf",
         newRule: "R 400.661(3)",
-        newRuleUrl: "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bchs/Folder1/AFC-Ruleset-Final.pdf",
         oldText: "Licensee required to provide all bedroom furnishings per rule specifications",
         newText: "The licensee may allow a resident to use their own bedroom furnishings in place of the required bed, mattress, closet space, dresser and chair",
         impact: "beneficial",
@@ -362,7 +348,6 @@ const AFCRulesInfographic = () => {
         oldRule: "R 400.1421",
         oldRuleUrl: "/family_home_rules.pdf",
         newRule: "R 400.637(4)(7)(8)",
-        newRuleUrl: "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bchs/Folder1/AFC-Ruleset-Final.pdf",
         oldText: "No more than $200 in money and valuables held per resident, outside trust accounts; no set amount for immediate access; department form required unless a substitute was approved in writing",
         newText: "No more than $400 per resident held outside bank accounts after charges are paid; immediate access to at least $40; full amount within 5 days of a request. Licensees may use their own form to record funds and transactions.",
         impact: "beneficial",
@@ -381,7 +366,6 @@ const AFCRulesInfographic = () => {
         oldRule: "No specific requirement",
         oldRuleUrl: "/family_home_rules.pdf",
         newRule: "R 400.625, R 400.699",
-        newRuleUrl: "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bchs/Folder1/AFC-Ruleset-Final.pdf",
         oldText: "Family homes did not require a designated administrator",
         newText: "Family homes are not required to have an administrator. All other facility types must have one.",
         impact: "none",
@@ -401,7 +385,6 @@ const AFCRulesInfographic = () => {
         oldRule: "R 400.14203",
         oldRuleUrl: "/small_group_home_rules.pdf",
         newRule: "R 400.627(1)-(2)",
-        newRuleUrl: "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bchs/Folder1/AFC-Ruleset-Final.pdf",
         oldText: "16 hours of annual training (or 6 college credit hours), but no AFC New Provider Training requirement",
         newText: "Licensees and administrators must complete the department's AFC New Provider Training within 6 months of the initial license or of being hired. Anyone with proof of completing it before does not repeat it. 16 hours of annual training (or 6 college credit hours, or a mix) is also required.",
         impact: "high",
@@ -419,7 +402,6 @@ const AFCRulesInfographic = () => {
         oldRule: "R 400.14318",
         oldRuleUrl: "/small_group_home_rules.pdf",
         newRule: "R 400.619",
-        newRuleUrl: "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bchs/Folder1/AFC-Ruleset-Final.pdf",
         oldText: "Written emergency procedure and evacuation plan for fire, medical and severe weather emergencies, practiced at least once per quarter during daytime, evening and sleeping hours",
         newText: "Written plan covering fire, medical, weather, extended utility outage and other emergencies, including where residents will receive care if the facility can't be used, plus a written fire safety plan. Staff are trained on hire and retrained quarterly. The plan is practiced at least once a quarter on each shift (7am-3pm, 3pm-11pm, 11pm-7am). Training and practice records are kept 2 years.",
         impact: "high",
@@ -437,7 +419,6 @@ const AFCRulesInfographic = () => {
         oldRule: "R 400.14204",
         oldRuleUrl: "/small_group_home_rules.pdf",
         newRule: "R 400.629(5)-(7)",
-        newRuleUrl: "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bchs/Folder1/AFC-Ruleset-Final.pdf",
         oldText: "Staff had to be competent in 7 areas: reporting requirements, first aid, CPR, personal care, resident rights, safety and fire prevention, and communicable disease prevention",
         newText: "Two areas added: food safety, and nutrition and special diets. CPR training must include a hands-on demonstration, and disease prevention must cover recognizing signs of illness. The full list: reporting requirements; first aid; CPR with a hands-on demonstration; personal care, supervision and protection; resident rights; safety and fire prevention; preventing and containing communicable diseases; food safety; nutrition and special diets.",
         impact: "high",
@@ -456,7 +437,6 @@ const AFCRulesInfographic = () => {
         oldRule: "No written policy required",
         oldRuleUrl: "/small_group_home_rules.pdf",
         newRule: "R 400.687(3), R 400.613(3)",
-        newRuleUrl: "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bchs/Folder1/AFC-Ruleset-Final.pdf",
         oldText: "Residents had the right to receive visitors at reasonable times, but no written visitation policy was required",
         newText: "Written visitation policy required, including whether overnight visitors are allowed. A roommate must consent to an overnight visitor in a semi-private room. An overnight visitor counts as an occupant, and total occupants can't be more than 6 over the licensed capacity.",
         impact: "medium",
@@ -474,7 +454,6 @@ const AFCRulesInfographic = () => {
         oldRule: "R 400.14314",
         oldRuleUrl: "/small_group_home_rules.pdf",
         newRule: "R 400.677(1)-(3)",
-        newRuleUrl: "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bchs/Folder1/AFC-Ruleset-Final.pdf",
         oldText: "Daily bathing, oral and personal hygiene, and bathing at least weekly; no list of supplies",
         newText: "Residents must be offered daily bathing or showering, shaving, oral care, grooming and peri-care, and must bathe at least weekly. These supplies must be available: deodorant, feminine hygiene products, razors and shaving cream, shampoo, soap, toothpaste, toothbrushes and toilet paper. Licensees must help residents get clothing that fits, is clean and suits the season.",
         impact: "medium",
@@ -492,7 +471,6 @@ const AFCRulesInfographic = () => {
         oldRule: "R 400.14313 (legacy)",
         oldRuleUrl: "/small_group_home_rules.pdf",
         newRule: "R 400.663",
-        newRuleUrl: "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bchs/Folder1/AFC-Ruleset-Final.pdf",
         oldText: "Weekly menus + posting required; menus kept 1 calendar year; older RDA-era nutrition references; prescribed diets required physician authorization",
         newText: "DGA 2020–2025 standard adopted; weekly menus + posting + substitution documentation continues; menu records reduced to 90 days retention; prescribed diets now accepted from appropriately licensed health care professional",
         impact: "medium",
@@ -510,7 +488,6 @@ const AFCRulesInfographic = () => {
         oldRule: "R 400.14402 (legacy)",
         oldRuleUrl: "/small_group_home_rules.pdf",
         newRule: "R 400.665",
-        newRuleUrl: "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bchs/Folder1/AFC-Ruleset-Final.pdf",
         oldText: "Safe food sources, contamination protection, 40°F/140°F temperature controls, thermometers, equipment/utensil sanitation, clean food-prep surfaces required",
         newText: "Earlier temperature and sanitation controls continue. Food removed from its original packaging must be labeled with the opened or prepared date and a discard date. Perishable food must be discarded within 7 days, counting the opening or preparation day as day 1. If a resident has a known allergy, the label must say the food contains that allergen. Utensils and equipment must be air dried after each use.",
         impact: "medium",
@@ -529,7 +506,6 @@ const AFCRulesInfographic = () => {
         oldRule: "R 400.14205(4)-(5)",
         oldRuleUrl: "/small_group_home_rules.pdf",
         newRule: "R 400.631(5)",
-        newRuleUrl: "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bchs/Folder1/AFC-Ruleset-Final.pdf",
         oldText: "Licensee, administrator, staff and household members had to be tested for tuberculosis, with results verified every 3 years",
         newText: "Instead of required TB tests, licensees must document a baseline screening for communicable diseases and any records of illness on hiring. Staff may have direct contact with residents or food only when noninfectious or with proper precautions.",
         impact: "beneficial",
@@ -547,7 +523,6 @@ const AFCRulesInfographic = () => {
         oldRule: "Staff must be 18+",
         oldRuleUrl: "/small_group_home_rules.pdf",
         newRule: "R 400.629(2)",
-        newRuleUrl: "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bchs/Folder1/AFC-Ruleset-Final.pdf",
         oldText: "All direct care staff must be 18 years or older",
         newText: "16- and 17-year-olds may be direct care staff and count toward the ratio if: a fully trained direct care staff member who is at least 18 directly supervises them on site; they don't transport residents or give medication; they meet all training requirements for their duties; and a parent consents to the background check.",
         impact: "beneficial",
@@ -565,7 +540,6 @@ const AFCRulesInfographic = () => {
         oldRule: "Licensee must provide furnishings",
         oldRuleUrl: "/small_group_home_rules.pdf",
         newRule: "R 400.661(3)",
-        newRuleUrl: "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bchs/Folder1/AFC-Ruleset-Final.pdf",
         oldText: "Licensee required to provide all bedroom furnishings per rule specifications",
         newText: "The licensee may allow a resident to use their own bedroom furnishings in place of the required bed, mattress, closet space, dresser and chair",
         impact: "beneficial",
@@ -583,7 +557,6 @@ const AFCRulesInfographic = () => {
         oldRule: "R 400.14315",
         oldRuleUrl: "/small_group_home_rules.pdf",
         newRule: "R 400.637(4)(7)(8)",
-        newRuleUrl: "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bchs/Folder1/AFC-Ruleset-Final.pdf",
         oldText: "No more than $200 in resident funds outside bank accounts; immediate access to at least $20; department form required unless a substitute was approved in writing",
         newText: "No more than $400 per resident held outside bank accounts after charges are paid; immediate access to at least $40; full amount within 5 days of a request. Licensees may use their own form to record funds and transactions.",
         impact: "beneficial",
@@ -601,7 +574,6 @@ const AFCRulesInfographic = () => {
         oldRule: "R 400.14313",
         oldRuleUrl: "/small_group_home_rules.pdf",
         newRule: "R 400.663(4) & (7)",
-        newRuleUrl: "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bchs/Folder1/AFC-Ruleset-Final.pdf",
         oldText: "Meals followed 1980 recommended dietary allowances; menu records kept 1 calendar year",
         newText: "Meals must follow the Dietary Guidelines for Americans, 2020-2025; menus are written at least 1 week in advance and posted; menu records are kept 90 days instead of 1 year",
         impact: "beneficial",
@@ -617,9 +589,8 @@ const AFCRulesInfographic = () => {
         icon: Shield,
         title: "Fire Safety - Wireless Systems Allowed",
         oldRule: "R 400.14505(6)",
-        oldRuleUrl: "/fire_safety_rules_family_small.pdf",
+        oldRuleUrl: "/small_group_home_rules.pdf",
         newRule: "R 400.727(6)-(7)",
-        newRuleUrl: "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bchs/Folder1/AFC-Ruleset-Final.pdf",
         oldText: "For new construction, conversions and changes of category, smoke detectors had to be powered by the building's electrical system",
         newText: "For new construction, conversions, or changes of license type, smoke alarms must be powered by the building's electrical system, or be a wireless system that meets NFPA 72 (2019 edition, section 29.10.8.1 et seq.). Applies to family homes and small group homes with 6 or fewer residents licensed after March 27, 1980.",
         impact: "beneficial",
@@ -638,7 +609,6 @@ const AFCRulesInfographic = () => {
         oldRule: "R 400.14207",
         oldRuleUrl: "/small_group_home_rules.pdf",
         newRule: "R 400.701(1)-(4)",
-        newRuleUrl: "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bchs/Folder1/AFC-Ruleset-Final.pdf",
         oldText: "Written policies already required on mandatory reporting, prohibited practices, confidentiality, training, resident rights, and reviewing the licensing statute and rules; job descriptions also required",
         newText: "Same six policy areas and job descriptions. Training policies must now include understanding the act and these rules, and rule reviews must include staff. Staff and volunteers must receive the policies on hire or appointment, with proof kept in their record.",
         impact: "none",
@@ -656,7 +626,6 @@ const AFCRulesInfographic = () => {
         oldRule: "R 400.14206",
         oldRuleUrl: "/small_group_home_rules.pdf",
         newRule: "R 400.633(1)(b)",
-        newRuleUrl: "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bchs/Folder1/AFC-Ruleset-Final.pdf",
         oldText: "At least 1 direct care staff to 12 residents, counting children under 12, with enough staff on duty at all times to meet residents' needs",
         newText: "At least 1 direct care staff to 12 residents at all times, and always enough staff to meet each resident's assessment plan, health care appraisal and care agreement. Children under 12 in the household count as residents. The rule doesn't set a number of awake staff.",
         impact: "none",
@@ -677,7 +646,6 @@ const AFCRulesInfographic = () => {
         oldRule: "R 400.15203",
         oldRuleUrl: "/large_group_home_rules.pdf",
         newRule: "R 400.627(1)-(2)",
-        newRuleUrl: "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bchs/Folder1/AFC-Ruleset-Final.pdf",
         oldText: "16 hours of annual training (or 6 college credit hours), but no AFC New Provider Training requirement",
         newText: "Licensees and administrators must complete the department's AFC New Provider Training within 6 months of the initial license or of being hired. Anyone with proof of completing it before does not repeat it. 16 hours of annual training (or 6 college credit hours, or a mix) is also required.",
         impact: "high",
@@ -695,7 +663,6 @@ const AFCRulesInfographic = () => {
         oldRule: "R 400.15318",
         oldRuleUrl: "/large_group_home_rules.pdf",
         newRule: "R 400.619",
-        newRuleUrl: "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bchs/Folder1/AFC-Ruleset-Final.pdf",
         oldText: "Written emergency procedure and evacuation plan for fire, medical and severe weather emergencies, practiced at least once per quarter during daytime, evening and sleeping hours",
         newText: "Written plan covering fire, medical, weather, extended utility outage and other emergencies, including where residents will receive care if the facility can't be used, plus a written fire safety plan. Staff are trained on hire and retrained quarterly. The plan is practiced at least once a quarter on each shift (7am-3pm, 3pm-11pm, 11pm-7am). Training and practice records are kept 2 years.",
         impact: "high",
@@ -713,7 +680,6 @@ const AFCRulesInfographic = () => {
         oldRule: "R 400.15204",
         oldRuleUrl: "/large_group_home_rules.pdf",
         newRule: "R 400.629(5)-(7)",
-        newRuleUrl: "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bchs/Folder1/AFC-Ruleset-Final.pdf",
         oldText: "Staff had to be competent in 7 areas: reporting requirements, first aid, CPR, personal care, resident rights, safety and fire prevention, and communicable disease prevention",
         newText: "Two areas added: food safety, and nutrition and special diets. CPR training must include a hands-on demonstration, and disease prevention must cover recognizing signs of illness. The full list: reporting requirements; first aid; CPR with a hands-on demonstration; personal care, supervision and protection; resident rights; safety and fire prevention; preventing and containing communicable diseases; food safety; nutrition and special diets.",
         impact: "high",
@@ -732,7 +698,6 @@ const AFCRulesInfographic = () => {
         oldRule: "No written policy required",
         oldRuleUrl: "/large_group_home_rules.pdf",
         newRule: "R 400.687(3), R 400.613(3)",
-        newRuleUrl: "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bchs/Folder1/AFC-Ruleset-Final.pdf",
         oldText: "Residents had the right to receive visitors at reasonable times, but no written visitation policy was required",
         newText: "Written visitation policy required, including whether overnight visitors are allowed. A roommate must consent to an overnight visitor in a semi-private room. An overnight visitor counts as an occupant, and total occupants can't be more than 6 over the licensed capacity.",
         impact: "medium",
@@ -750,7 +715,6 @@ const AFCRulesInfographic = () => {
         oldRule: "R 400.15314",
         oldRuleUrl: "/large_group_home_rules.pdf",
         newRule: "R 400.677(1)-(3)",
-        newRuleUrl: "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bchs/Folder1/AFC-Ruleset-Final.pdf",
         oldText: "Daily bathing, oral and personal hygiene, and bathing at least weekly; no list of supplies",
         newText: "Residents must be offered daily bathing or showering, shaving, oral care, grooming and peri-care, and must bathe at least weekly. These supplies must be available: deodorant, feminine hygiene products, razors and shaving cream, shampoo, soap, toothpaste, toothbrushes and toilet paper. Licensees must help residents get clothing that fits, is clean and suits the season.",
         impact: "medium",
@@ -768,7 +732,6 @@ const AFCRulesInfographic = () => {
         oldRule: "R 400.15313 (legacy)",
         oldRuleUrl: "/large_group_home_rules.pdf",
         newRule: "R 400.663",
-        newRuleUrl: "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bchs/Folder1/AFC-Ruleset-Final.pdf",
         oldText: "Weekly menus + posting required; menus kept 1 calendar year; older nutrition references; physician-only special diet prescribing",
         newText: "DGA 2020–2025 standard adopted; weekly menus + posting + substitution documentation continues; menu records reduced to 90 days; prescribed diets now accepted from appropriately licensed health care professional",
         impact: "medium",
@@ -786,7 +749,6 @@ const AFCRulesInfographic = () => {
         oldRule: "R 400.15402 (legacy)",
         oldRuleUrl: "/large_group_home_rules.pdf",
         newRule: "R 400.665",
-        newRuleUrl: "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bchs/Folder1/AFC-Ruleset-Final.pdf",
         oldText: "Explicit food safety controls: 40°F/140°F temps, thermometers, equipment sanitation, clean food-prep surfaces required",
         newText: "Earlier temperature and sanitation controls continue. Food removed from its original packaging must be labeled with the opened or prepared date and a discard date. Perishable food must be discarded within 7 days, counting the opening or preparation day as day 1. If a resident has a known allergy, the label must say the food contains that allergen. Utensils and equipment must be air dried after each use.",
         impact: "medium",
@@ -804,7 +766,6 @@ const AFCRulesInfographic = () => {
         oldRule: "Not in the large group home rules",
         oldRuleUrl: "/large_group_home_rules.pdf",
         newRule: "R 400.715(3)-(4)",
-        newRuleUrl: "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bchs/Folder1/AFC-Ruleset-Final.pdf",
         oldText: "The large group home rules required an evacuation plan but no scored evacuation assessment; specialized programs were certified under separate rules",
         newText: "For facilities with special certification, residents' ability to evacuate must be assessed using NFPA 101A (2022), chapter 7: within 30 days after each new admission and at least annually. Send a copy to the responsible agency and keep one for 2 years. A facility rated \"impractical\" has 6 months to improve its score or meet stricter building standards.",
         impact: "medium",
@@ -823,7 +784,6 @@ const AFCRulesInfographic = () => {
         oldRule: "R 400.15205(4)-(5)",
         oldRuleUrl: "/large_group_home_rules.pdf",
         newRule: "R 400.631(5)",
-        newRuleUrl: "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bchs/Folder1/AFC-Ruleset-Final.pdf",
         oldText: "Licensee, administrator, staff and household members had to be tested for tuberculosis, with results verified every 3 years",
         newText: "Instead of required TB tests, licensees must document a baseline screening for communicable diseases and any records of illness on hiring. Staff may have direct contact with residents or food only when noninfectious or with proper precautions.",
         impact: "beneficial",
@@ -841,7 +801,6 @@ const AFCRulesInfographic = () => {
         oldRule: "Staff must be 18+",
         oldRuleUrl: "/large_group_home_rules.pdf",
         newRule: "R 400.629(2)",
-        newRuleUrl: "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bchs/Folder1/AFC-Ruleset-Final.pdf",
         oldText: "All direct care staff must be 18 years or older",
         newText: "16- and 17-year-olds may be direct care staff and count toward the ratio if: a fully trained direct care staff member who is at least 18 directly supervises them on site; they don't transport residents or give medication; they meet all training requirements for their duties; and a parent consents to the background check.",
         impact: "beneficial",
@@ -859,7 +818,6 @@ const AFCRulesInfographic = () => {
         oldRule: "Licensee must provide furnishings",
         oldRuleUrl: "/large_group_home_rules.pdf",
         newRule: "R 400.661(3)",
-        newRuleUrl: "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bchs/Folder1/AFC-Ruleset-Final.pdf",
         oldText: "Licensee required to provide all bedroom furnishings per rule specifications",
         newText: "The licensee may allow a resident to use their own bedroom furnishings in place of the required bed, mattress, closet space, dresser and chair",
         impact: "beneficial",
@@ -877,7 +835,6 @@ const AFCRulesInfographic = () => {
         oldRule: "R 400.15315",
         oldRuleUrl: "/large_group_home_rules.pdf",
         newRule: "R 400.637(4)(7)(8)",
-        newRuleUrl: "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bchs/Folder1/AFC-Ruleset-Final.pdf",
         oldText: "No more than $200 in resident funds outside bank accounts; immediate access to at least $20; department form required unless a substitute was approved in writing",
         newText: "No more than $400 per resident held outside bank accounts after charges are paid; immediate access to at least $40; full amount within 5 days of a request. Licensees may use their own form to record funds and transactions.",
         impact: "beneficial",
@@ -896,7 +853,6 @@ const AFCRulesInfographic = () => {
         oldRule: "R 400.15206",
         oldRuleUrl: "/large_group_home_rules.pdf",
         newRule: "R 400.633(1)(a)",
-        newRuleUrl: "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bchs/Folder1/AFC-Ruleset-Final.pdf",
         oldText: "At least 1 direct care staff to 15 residents during waking hours and 1 to 20 during normal sleeping hours, with enough staff on duty to meet residents' needs",
         newText: "At least 1 direct care staff to 15 residents during waking hours and 1 to 20 during sleeping hours, and always enough staff to meet each resident's assessment plan, health care appraisal and care agreement. The rule doesn't set a number of awake staff.",
         impact: "none",
@@ -917,7 +873,6 @@ const AFCRulesInfographic = () => {
         oldRule: "R 400.2402",
         oldRuleUrl: "/congregate_rules.pdf",
         newRule: "R 400.627(1)-(2)",
-        newRuleUrl: "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bchs/Folder1/AFC-Ruleset-Final.pdf",
         oldText: "No annual training hours or AFC New Provider Training requirement in the congregate rules",
         newText: "Licensees and administrators must complete the department's AFC New Provider Training within 6 months of the initial license or of being hired. Anyone with proof of completing it before does not repeat it. 16 hours of annual training (or 6 college credit hours, or a mix) is also required.",
         impact: "high",
@@ -935,7 +890,6 @@ const AFCRulesInfographic = () => {
         oldRule: "R 400.2461",
         oldRuleUrl: "/congregate_rules.pdf",
         newRule: "R 400.619",
-        newRuleUrl: "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bchs/Folder1/AFC-Ruleset-Final.pdf",
         oldText: "Written procedure for fire or medical emergency, quarterly fire drills (at least 4 a year) and annual plan review",
         newText: "Written plan covering fire, medical, weather, extended utility outage and other emergencies, including where residents will receive care if the facility can't be used, plus a written fire safety plan. Staff are trained on hire and retrained quarterly. The plan is practiced at least once a quarter on each shift (7am-3pm, 3pm-11pm, 11pm-7am). Training and practice records are kept 2 years.",
         impact: "high",
@@ -953,7 +907,6 @@ const AFCRulesInfographic = () => {
         oldRule: "R 400.2403",
         oldRuleUrl: "/congregate_rules.pdf",
         newRule: "R 400.687(4)-(7)",
-        newRuleUrl: "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bchs/Folder1/AFC-Ruleset-Final.pdf",
         oldText: "Residents had to be adequately prepared for discharge and the assessment plan updated; no set notice period or emergency discharge procedure",
         newText: "30-day written notice is required before discharge. Earlier discharge is allowed only for documented risks, with written notice at least 24 hours before to the resident, representative, responsible agency and licensing consultant. The notice gives the reason, alternatives tried and destination if known. The resident can't leave until an appropriate setting is found.",
         impact: "high",
@@ -972,7 +925,6 @@ const AFCRulesInfographic = () => {
         oldRule: "No written policy required",
         oldRuleUrl: "/congregate_rules.pdf",
         newRule: "R 400.687(3), R 400.613(3)",
-        newRuleUrl: "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bchs/Folder1/AFC-Ruleset-Final.pdf",
         oldText: "Residents had the right to receive visitors at reasonable times, but no written visitation policy was required",
         newText: "Written visitation policy required, including whether overnight visitors are allowed. A roommate must consent to an overnight visitor in a semi-private room. An overnight visitor counts as an occupant, and total occupants can't be more than 6 over the licensed capacity.",
         impact: "medium",
@@ -990,7 +942,6 @@ const AFCRulesInfographic = () => {
         oldRule: "General provisions",
         oldRuleUrl: "/congregate_rules.pdf",
         newRule: "R 400.677(1)-(3)",
-        newRuleUrl: "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bchs/Folder1/AFC-Ruleset-Final.pdf",
         oldText: "Basic hygiene and clothing provisions required",
         newText: "Residents must be offered daily bathing or showering, shaving, oral care, grooming and peri-care, and must bathe at least weekly. These supplies must be available: deodorant, feminine hygiene products, razors and shaving cream, shampoo, soap, toothpaste, toothbrushes and toilet paper. Licensees must help residents get clothing that fits, is clean and suits the season.",
         impact: "medium",
@@ -1008,7 +959,6 @@ const AFCRulesInfographic = () => {
         oldRule: "R 400.2471, R 400.2474 (legacy)",
         oldRuleUrl: "/congregate_rules.pdf",
         newRule: "R 400.663",
-        newRuleUrl: "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bchs/Folder1/AFC-Ruleset-Final.pdf",
         oldText: "3 meals/day; ≤15 hours between evening and morning meal; menus 3 days in advance; no explicit 90-day retention; older nutrition references; special diets prescribed by physician only",
         newText: "DGA 2020–2025 standard adopted; meal timing tightened to ≤14 hours; menus now 1 week in advance; substitutions documented; menu records kept 90 days; diets prescribed by appropriately licensed health care professional",
         impact: "medium",
@@ -1026,7 +976,6 @@ const AFCRulesInfographic = () => {
         oldRule: "R 400.2472, R 400.2473, R 400.2475 (legacy)",
         oldRuleUrl: "/congregate_rules.pdf",
         newRule: "R 400.665",
-        newRuleUrl: "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bchs/Folder1/AFC-Ruleset-Final.pdf",
         oldText: "Safe storage temps, contamination protection, proper equipment, qualified food-prep staff required at a high level; no explicit label/discard dating",
         newText: "Cold food at 40°F or below and hot food at 140°F or above; thermometers in refrigerators and freezers. Food removed from its original packaging must be labeled with the opened or prepared date and a discard date. Perishable food must be discarded within 7 days, counting the opening or preparation day as day 1. If a resident has a known allergy, the label must say the food contains that allergen. Utensils and equipment must be air dried after each use.",
         impact: "medium",
@@ -1044,7 +993,6 @@ const AFCRulesInfographic = () => {
         oldRule: "R 400.2407",
         oldRuleUrl: "/congregate_rules.pdf",
         newRule: "R 400.633(1)(a)",
-        newRuleUrl: "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bchs/Folder1/AFC-Ruleset-Final.pdf",
         oldText: "Staffing had to be adequate, with no number in the rule; a responsible person had to be on site in each living unit during sleeping hours but could be asleep",
         newText: "At least 1 direct care staff to 15 residents during waking hours and 1 to 20 during sleeping hours, and always enough staff to meet each resident's assessment plan, health care appraisal and care agreement. The rule doesn't set a number of awake staff.",
         impact: "medium",
@@ -1062,7 +1010,6 @@ const AFCRulesInfographic = () => {
         oldRule: "R 400.2412, R 400.2414",
         oldRuleUrl: "/congregate_rules.pdf",
         newRule: "R 400.681",
-        newRuleUrl: "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bchs/Folder1/AFC-Ruleset-Final.pdf",
         oldText: "Privacy, dignity, protection from exploitation, and a way to present grievances",
         newText: "A full list of 18 resident rights, including private communication, choice of health care provider, refusing treatment, access to their bedroom, and raising grievances without retaliation. Give residents a copy at admission, plus contact information for filing complaints with the department, adult protective services and the state ombudsman.",
         impact: "medium",
@@ -1081,7 +1028,6 @@ const AFCRulesInfographic = () => {
         oldRule: "R 400.2406(2)",
         oldRuleUrl: "/congregate_rules.pdf",
         newRule: "R 400.631(5)",
-        newRuleUrl: "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bchs/Folder1/AFC-Ruleset-Final.pdf",
         oldText: "Before employment, a physician had to certify that staff who handled food or had contact with residents were free from reportable communicable diseases",
         newText: "Licensees must document a baseline screening for communicable diseases and any records of illness on hiring. LARA confirms that TB testing isn't mandatory. Staff may have direct contact with residents or food only when noninfectious or with proper precautions.",
         impact: "beneficial",
@@ -1099,7 +1045,6 @@ const AFCRulesInfographic = () => {
         oldRule: "Staff must be 18+",
         oldRuleUrl: "/congregate_rules.pdf",
         newRule: "R 400.629(2)",
-        newRuleUrl: "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bchs/Folder1/AFC-Ruleset-Final.pdf",
         oldText: "All direct care staff must be 18 years or older",
         newText: "16- and 17-year-olds may be direct care staff and count toward the ratio if: a fully trained direct care staff member who is at least 18 directly supervises them on site; they don't transport residents or give medication; they meet all training requirements for their duties; and a parent consents to the background check.",
         impact: "beneficial",
@@ -1117,7 +1062,6 @@ const AFCRulesInfographic = () => {
         oldRule: "Licensee must provide furnishings",
         oldRuleUrl: "/congregate_rules.pdf",
         newRule: "R 400.661(3)",
-        newRuleUrl: "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bchs/Folder1/AFC-Ruleset-Final.pdf",
         oldText: "Licensee required to provide all bedroom furnishings per rule specifications",
         newText: "The licensee may allow a resident to use their own bedroom furnishings in place of the required bed, mattress, closet space, dresser and chair",
         impact: "beneficial",
@@ -1135,7 +1079,6 @@ const AFCRulesInfographic = () => {
         oldRule: "R 400.2421, R 400.2422, R 400.2457",
         oldRuleUrl: "/congregate_rules.pdf",
         newRule: "R 400.637(4)(7)(8)",
-        newRuleUrl: "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bchs/Folder1/AFC-Ruleset-Final.pdf",
         oldText: "No more than $400 in money and valuables held per resident; immediate access to at least $5; full amount within 5 days of a request",
         newText: "No more than $400 per resident held outside bank accounts after charges are paid; immediate access to at least $40; full amount within 5 days of a request. Licensees may use their own form to record funds and transactions. For congregate facilities the $400 figure is not an increase.",
         impact: "beneficial",
@@ -1154,7 +1097,6 @@ const AFCRulesInfographic = () => {
         oldRule: "R 400.2404a",
         oldRuleUrl: "/congregate_rules.pdf",
         newRule: "R 400.693",
-        newRuleUrl: "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bchs/Folder1/AFC-Ruleset-Final.pdf",
         oldText: "Since June 2023: report listed incidents to the resident's representative within 48 hours, record them on a department form, and keep records 2 years",
         newText: "Report listed incidents to the resident's representative within 48 hours: unexpected or unnatural death, unexpected and preventable hospital admission, injury from violence or self-harm needing outside help, evacuation or 24-hour service loss from disaster or fire, and elopement. If a missing resident isn't found within 30 minutes of starting a search, call law enforcement. Send LARA a report only if it asks, electronically within 24 hours of the request.",
         impact: "none",
@@ -1334,14 +1276,7 @@ const AFCRulesInfographic = () => {
                               OLD RULE: {change.oldRule}
                             </div>
                             <p className="text-gray-600">{change.oldText}</p>
-                            <a
-                              href={change.oldRuleUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="text-blue-600 hover:text-blue-800 text-sm mt-2 inline-flex items-center gap-1"
-                            >
-                              View PDF <ArrowRight className="w-3 h-3" />
-                            </a>
+                            <RuleLinks links={previousRuleLinks(change.oldRule, change.oldRuleUrl)} />
                           </div>
                           <div className={`bg-white rounded-lg p-4 border-2 ${colors.border}`}>
                             <div className={`font-semibold ${colors.text} mb-2 flex items-center gap-2`}>
@@ -1349,14 +1284,7 @@ const AFCRulesInfographic = () => {
                               NEW RULE: {change.newRule}
                             </div>
                             <p className="text-gray-700">{change.newText}</p>
-                            <a
-                              href={change.newRuleUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="text-blue-600 hover:text-blue-800 text-sm mt-2 inline-flex items-center gap-1"
-                            >
-                              View PDF <ArrowRight className="w-3 h-3" />
-                            </a>
+                            <RuleLinks links={rulesetLinks(change.newRule)} />
                           </div>
                         </div>
 

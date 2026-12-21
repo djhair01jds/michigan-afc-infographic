@@ -188,7 +188,7 @@ describe('AFCRulesInfographic', () => {
       const trainingCard = screen.getByText('AFC New Provider Training Required').closest('button');
       fireEvent.click(trainingCard!);
 
-      const pdfLinks = screen.getAllByText('View PDF');
+      const pdfLinks = screen.getAllByText(/PDF page/);
       pdfLinks.forEach(link => {
         expect(link.closest('a')).toHaveAttribute('target', '_blank');
       });
@@ -201,7 +201,7 @@ describe('AFCRulesInfographic', () => {
       const trainingCard = screen.getByText('AFC New Provider Training Required').closest('button');
       fireEvent.click(trainingCard!);
 
-      const pdfLinks = screen.getAllByText('View PDF');
+      const pdfLinks = screen.getAllByText(/PDF page/);
       pdfLinks.forEach(link => {
         expect(link.closest('a')).toHaveAttribute('rel', 'noopener noreferrer');
       });
@@ -276,6 +276,35 @@ describe('AFCRulesInfographic', () => {
 
       expect(screen.getByText('ACTION REQUIRED')).toBeInTheDocument();
       expect(screen.queryByText("What the state's manual adds")).not.toBeInTheDocument();
+    });
+  });
+
+  describe('Rule links', () => {
+    it.each(['Family Home', 'Small Group Home', 'Large Group Home', 'Congregate Facility'])(
+      'opens the ruleset at the right page for every rule cited on %s cards',
+      (facility) => {
+        render(<AFCRulesInfographic />);
+        fireEvent.click(screen.getByText(facility));
+
+        const cards = screen.getAllByRole('heading', { level: 3 }).map((heading) => heading.closest('button')!);
+        cards.filter(Boolean).forEach((card) => {
+          fireEvent.click(card);
+          const panel = screen.getByText(/NEW RULE:/);
+          const cited = panel.textContent!.match(/R 400\.\d+/g)!;
+          const links = within(panel.parentElement!).getAllByRole('link');
+
+          expect(links).toHaveLength(cited.length);
+          links.forEach((link) => {
+            expect(link).toHaveAttribute('href', expect.stringMatching(/AFC-Ruleset-Final\.pdf#page=\d+$/));
+          });
+        });
+      }
+    );
+
+    it('opens the whole document when a card cites no single previous rule', () => {
+      render(<AFCRulesInfographic />);
+      fireEvent.click(screen.getByText('Residents May Use Their Own Furniture').closest('button')!);
+      expect(screen.getByText('Previous rules (whole PDF)')).toHaveAttribute('href', '/small_group_home_rules.pdf');
     });
   });
 

@@ -100,7 +100,7 @@ for (const [facilityKey, cards] of Object.entries(data)) {
       oldRule: card.oldRule,
       oldRuleUrl: card.oldRuleUrl,
       newRule: card.newRule,
-      newRuleUrl: card.newRuleUrl,
+      newRuleUrl: output.meta.sourceUrl,
       oldText: card.oldText,
       newText: card.newText,
       timeline: card.timeline,

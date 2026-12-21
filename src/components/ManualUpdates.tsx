@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 import { BookOpen, Mail } from 'lucide-react';
 import { MANUAL_EDITION, MANUAL_URL, PREVIOUS_MANUAL_URL, manualPageUrl, pdfPageUrl } from '../data/manual';
+import { rulesetLinks } from '../data/rulePages';
 import { ManualQuote, ManualUpdate, manualUpdates } from '../data/manualUpdates';
+import RuleLinks from './RuleLinks';
 
 const CONTACT_EMAIL = 'hello@jirehdigitalsolutions.com';
 
@@ -63,6 +65,11 @@ const UpdateDetails = ({ update }: { update: ManualUpdate }) => (
           </li>
         ))}
       </ul>
+    </div>
+
+    <div>
+      <h4 className="font-semibold text-gray-800">Read the rule</h4>
+      <RuleLinks links={rulesetLinks(update.rule)} />
     </div>
 
     {update.note && <p className="text-sm text-gray-700">{update.note}</p>}
