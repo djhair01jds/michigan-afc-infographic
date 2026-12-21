@@ -75,9 +75,8 @@ const ManualUpdates = () => {
 
   return (
     <section
-      id="october-2026-updates"
       aria-labelledby="october-2026-heading"
-      className="bg-white border-2 border-indigo-300 rounded-xl p-4 md:p-6 space-y-4 scroll-mt-4"
+      className="bg-white border-2 border-indigo-300 rounded-xl p-4 md:p-6 space-y-4"
     >
       <div className="space-y-2">
         <h2 id="october-2026-heading" className="text-2xl font-bold text-indigo-900 flex items-center gap-3">

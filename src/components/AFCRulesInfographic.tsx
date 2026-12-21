@@ -2,6 +2,9 @@ import React, { useState } from 'react';
 import { LucideIcon, AlertTriangle, CheckCircle, Clock, DollarSign, Users, FileText, Shield, Home, Building, Building2, Warehouse, ArrowRight, TrendingUp, Minus, Scale, BookOpen, UserCheck, ClipboardList, GraduationCap, Stethoscope, Bell, UserPlus, Shirt, Tag, Bed, Accessibility } from 'lucide-react';
 import ManualGuidance from './ManualGuidance';
 import ManualUpdates from './ManualUpdates';
+import SourceDocuments from './SourceDocuments';
+import ViewNav from './ViewNav';
+import { useHashView } from './useHashView';
 import { GuidanceTopic, MANUAL_EDITION, MANUAL_URL, RULESET_URL } from '../data/manual';
 
 type FacilityType = 'family' | 'small' | 'large' | 'congregate';
@@ -27,6 +30,7 @@ interface RuleCard {
 }
 
 const AFCRulesInfographic = () => {
+  const view = useHashView();
   const [selectedFacility, setSelectedFacility] = useState<FacilityType>('small');
   const [expandedChange, setExpandedChange] = useState<string | null>(null);
 
@@ -1187,223 +1191,217 @@ const AFCRulesInfographic = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 p-4 md:p-8">
-      <div className="max-w-7xl mx-auto space-y-8">
+      <div className="max-w-7xl mx-auto space-y-6 md:space-y-8">
         {/* Header */}
-        <div className="text-center space-y-4">
-          <div className="inline-flex items-center justify-center space-x-3 mb-4">
-            <div className="text-4xl">🏛️</div>
-            <h1 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+        <header className="text-center space-y-3 md:space-y-4">
+          <div className="inline-flex items-center justify-center space-x-3">
+            <div className="text-3xl md:text-4xl">🏛️</div>
+            <h1 className="text-2xl md:text-5xl md:leading-tight font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
               Michigan AFC Rules Comparison
             </h1>
           </div>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            November 2025 Unified Ruleset - Interactive Impact Analysis
+          <p className="text-base md:text-xl text-gray-600 max-w-5xl mx-auto">
+            November 2025 Unified Ruleset &amp; October 2026 Technical Assistance Manual - Interactive Analysis
           </p>
-          <div className="flex flex-wrap justify-center gap-4 text-sm text-gray-600">
-            <div className="flex items-center gap-2">
-              <BookOpen className="w-4 h-4" />
-              <a href="#october-2026-updates" className="hover:text-blue-600 underline">October 2026 Manual Updates</a>
-            </div>
-            <div className="flex items-center gap-2">
-              <Shield className="w-4 h-4" />
-              <a href="https://www.michigan.gov/lara/-/media/Project/Websites/lara/bchs/afc/Key-Highlights-of-New-Ruleset.pdf" target="_blank" rel="noopener noreferrer" className="hover:text-blue-600 underline">Official LARA Key Highlights</a>
-            </div>
-            <div className="flex items-center gap-2">
-              <CheckCircle className="w-4 h-4" />
-              <span>Implementation Guidance</span>
-            </div>
-          </div>
-        </div>
+          <SourceDocuments />
+        </header>
 
-        {/* Facility Type Selector */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          {(Object.entries(facilityTypes) as [FacilityType, typeof facilityTypes[FacilityType]][]).map(([key, type]) => {
-            const isSelected = selectedFacility === key;
-            return (
-              <button
-                key={key}
-                onClick={() => {
-                  setSelectedFacility(key);
-                  setExpandedChange(null);
-                }}
-                className={`p-6 rounded-xl border-2 transition-all ${
-                  isSelected
-                    ? `${type.borderColor} ${type.bgColor} shadow-lg scale-105`
-                    : 'border-gray-200 bg-white hover:shadow-md hover:scale-102'
-                }`}
-              >
-                <div className="text-center space-y-3">
-                  <div className="text-4xl">{type.illustration}</div>
-                  <div>
-                    <div className={`font-bold ${isSelected ? type.textColor : 'text-gray-900'}`}>
-                      {type.name}
+        <ViewNav current={view} />
+
+        {view === 'manual' && <ManualUpdates />}
+
+        {view === 'rules' && (
+          <>
+            {/* Facility Type Selector */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              {(Object.entries(facilityTypes) as [FacilityType, typeof facilityTypes[FacilityType]][]).map(([key, type]) => {
+                const isSelected = selectedFacility === key;
+                return (
+                  <button
+                    key={key}
+                    onClick={() => {
+                      setSelectedFacility(key);
+                      setExpandedChange(null);
+                    }}
+                    className={`p-6 rounded-xl border-2 transition-all ${
+                      isSelected
+                        ? `${type.borderColor} ${type.bgColor} shadow-lg scale-105`
+                        : 'border-gray-200 bg-white hover:shadow-md hover:scale-102'
+                    }`}
+                  >
+                    <div className="text-center space-y-3">
+                      <div className="text-4xl">{type.illustration}</div>
+                      <div>
+                        <div className={`font-bold ${isSelected ? type.textColor : 'text-gray-900'}`}>
+                          {type.name}
+                        </div>
+                        <div className="text-sm text-gray-600">{type.capacity}</div>
+                      </div>
                     </div>
-                    <div className="text-sm text-gray-600">{type.capacity}</div>
-                  </div>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Impact Summary */}
+            <div className={`${currentType.bgColor} ${currentType.borderColor} border-2 rounded-xl p-6`}>
+              <h2 className={`text-2xl font-bold ${currentType.textColor} mb-4 flex items-center gap-2`}>
+                <div className="text-3xl">{currentType.illustration}</div>
+                {currentType.name} - Change Summary
+              </h2>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div className="bg-white rounded-lg p-4 text-center">
+                  <div className="text-3xl font-bold text-red-600">{impactCounts.high}</div>
+                  <div className="text-sm text-gray-600">High Impact</div>
                 </div>
-              </button>
-            );
-          })}
-        </div>
+                <div className="bg-white rounded-lg p-4 text-center">
+                  <div className="text-3xl font-bold text-yellow-600">{impactCounts.medium}</div>
+                  <div className="text-sm text-gray-600">Medium Impact</div>
+                </div>
+                <div className="bg-white rounded-lg p-4 text-center">
+                  <div className="text-3xl font-bold text-green-600">{impactCounts.beneficial}</div>
+                  <div className="text-sm text-gray-600">Beneficial</div>
+                </div>
+                <div className="bg-white rounded-lg p-4 text-center">
+                  <div className="text-3xl font-bold text-gray-600">{impactCounts.none}</div>
+                  <div className="text-sm text-gray-600">No Change</div>
+                </div>
+              </div>
+            </div>
 
-        {/* Impact Summary */}
-        <div className={`${currentType.bgColor} ${currentType.borderColor} border-2 rounded-xl p-6`}>
-          <h2 className={`text-2xl font-bold ${currentType.textColor} mb-4 flex items-center gap-2`}>
-            <div className="text-3xl">{currentType.illustration}</div>
-            {currentType.name} - Change Summary
-          </h2>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <div className="bg-white rounded-lg p-4 text-center">
-              <div className="text-3xl font-bold text-red-600">{impactCounts.high}</div>
-              <div className="text-sm text-gray-600">High Impact</div>
-            </div>
-            <div className="bg-white rounded-lg p-4 text-center">
-              <div className="text-3xl font-bold text-yellow-600">{impactCounts.medium}</div>
-              <div className="text-sm text-gray-600">Medium Impact</div>
-            </div>
-            <div className="bg-white rounded-lg p-4 text-center">
-              <div className="text-3xl font-bold text-green-600">{impactCounts.beneficial}</div>
-              <div className="text-sm text-gray-600">Beneficial</div>
-            </div>
-            <div className="bg-white rounded-lg p-4 text-center">
-              <div className="text-3xl font-bold text-gray-600">{impactCounts.none}</div>
-              <div className="text-sm text-gray-600">No Change</div>
-            </div>
-          </div>
-        </div>
+            {/* Change Cards */}
+            <div className="space-y-4">
+              {currentChanges.map((change) => {
+                const colors = getImpactColor(change.impact);
+                const Icon = change.icon;
+                const isExpanded = expandedChange === change.id;
 
-        {/* Change Cards */}
-        <div className="space-y-4">
-          {currentChanges.map((change) => {
-            const colors = getImpactColor(change.impact);
-            const Icon = change.icon;
-            const isExpanded = expandedChange === change.id;
-
-            return (
-              <div
-                key={change.id}
-                className={`${colors.bg} ${colors.border} border-2 rounded-xl overflow-hidden transition-all ${
-                  isExpanded ? 'shadow-xl' : 'shadow-md hover:shadow-lg'
-                }`}
-              >
-                {/* Card Header - Always Visible */}
-                <button
-                  onClick={() => setExpandedChange(isExpanded ? null : change.id)}
-                  className="w-full p-6 text-left transition-colors hover:bg-white/50"
-                >
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="flex items-start gap-4 flex-1">
-                      <div className={`${colors.badge} p-3 rounded-lg`}>
-                        <Icon className="w-6 h-6" />
-                      </div>
-                      <div className="flex-1 space-y-2">
-                        <div className="flex items-center gap-3 flex-wrap">
-                          <h3 className={`text-xl font-bold ${colors.text}`}>{change.title}</h3>
-                          <span className={`${colors.badge} px-3 py-1 rounded-full text-sm font-semibold`}>
-                            {colors.icon} {change.impact.toUpperCase()}
-                          </span>
-                          {change.source && change.source.includes('LARA') && (
-                            <span className="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-xs font-semibold">
-                              🎯 LARA Official
-                            </span>
-                          )}
-                        </div>
-                        <div className="flex flex-wrap gap-4 text-sm">
-                          <div className="flex items-center gap-2 text-gray-700">
-                            <Clock className="w-4 h-4" />
-                            <span>{change.timeline}</span>
+                return (
+                  <div
+                    key={change.id}
+                    className={`${colors.bg} ${colors.border} border-2 rounded-xl overflow-hidden transition-all ${
+                      isExpanded ? 'shadow-xl' : 'shadow-md hover:shadow-lg'
+                    }`}
+                  >
+                    {/* Card Header - Always Visible */}
+                    <button
+                      onClick={() => setExpandedChange(isExpanded ? null : change.id)}
+                      className="w-full p-6 text-left transition-colors hover:bg-white/50"
+                    >
+                      <div className="flex items-start justify-between gap-4">
+                        <div className="flex items-start gap-4 flex-1">
+                          <div className={`${colors.badge} p-3 rounded-lg`}>
+                            <Icon className="w-6 h-6" />
                           </div>
-                          <div className="flex items-center gap-2 text-gray-700">
-                            <DollarSign className="w-4 h-4" />
-                            <span>{change.cost}</span>
+                          <div className="flex-1 space-y-2">
+                            <div className="flex items-center gap-3 flex-wrap">
+                              <h3 className={`text-xl font-bold ${colors.text}`}>{change.title}</h3>
+                              <span className={`${colors.badge} px-3 py-1 rounded-full text-sm font-semibold`}>
+                                {colors.icon} {change.impact.toUpperCase()}
+                              </span>
+                              {change.source && change.source.includes('LARA') && (
+                                <span className="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-xs font-semibold">
+                                  🎯 LARA Official
+                                </span>
+                              )}
+                            </div>
+                            <div className="flex flex-wrap gap-4 text-sm">
+                              <div className="flex items-center gap-2 text-gray-700">
+                                <Clock className="w-4 h-4" />
+                                <span>{change.timeline}</span>
+                              </div>
+                              <div className="flex items-center gap-2 text-gray-700">
+                                <DollarSign className="w-4 h-4" />
+                                <span>{change.cost}</span>
+                              </div>
+                            </div>
                           </div>
                         </div>
-                      </div>
-                    </div>
-                    <div className={`${colors.badge} p-2 rounded-lg`}>
-                      {isExpanded ? '▲' : '▼'}
-                    </div>
-                  </div>
-                </button>
-
-                {/* Expanded Content */}
-                {isExpanded && (
-                  <div className="px-6 pb-6 space-y-6 border-t-2 border-current pt-6">
-                    {/* Old vs New Comparison */}
-                    <div className="grid md:grid-cols-2 gap-4">
-                      <div className="bg-white rounded-lg p-4 border-2 border-gray-300">
-                        <div className="font-semibold text-gray-700 mb-2 flex items-center gap-2">
-                          <Minus className="w-4 h-4" />
-                          OLD RULE: {change.oldRule}
-                        </div>
-                        <p className="text-gray-600">{change.oldText}</p>
-                        <a
-                          href={change.oldRuleUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-blue-600 hover:text-blue-800 text-sm mt-2 inline-flex items-center gap-1"
-                        >
-                          View PDF <ArrowRight className="w-3 h-3" />
-                        </a>
-                      </div>
-                      <div className={`bg-white rounded-lg p-4 border-2 ${colors.border}`}>
-                        <div className={`font-semibold ${colors.text} mb-2 flex items-center gap-2`}>
-                          <TrendingUp className="w-4 h-4" />
-                          NEW RULE: {change.newRule}
-                        </div>
-                        <p className="text-gray-700">{change.newText}</p>
-                        <a
-                          href={change.newRuleUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-blue-600 hover:text-blue-800 text-sm mt-2 inline-flex items-center gap-1"
-                        >
-                          View PDF <ArrowRight className="w-3 h-3" />
-                        </a>
-                      </div>
-                    </div>
-
-                    {/* Visual Comparison */}
-                    <div className="bg-white rounded-lg p-4">
-                      <div className="font-semibold text-gray-700 mb-3">Quick Visual</div>
-                      <div className="flex items-center justify-center gap-3 md:gap-6">
-                        <div className="text-center">
-                          <div className="text-lg md:text-3xl mb-2">{change.visual.old}</div>
-                          <div className="text-sm text-gray-600">Before</div>
-                        </div>
-                        <ArrowRight className="w-6 h-6 md:w-8 md:h-8 flex-shrink-0 text-gray-400" />
-                        <div className="text-center">
-                          <div className="text-lg md:text-3xl mb-2">{change.visual.new}</div>
-                          <div className="text-sm text-gray-700 font-semibold">After</div>
+                        <div className={`${colors.badge} p-2 rounded-lg`}>
+                          {isExpanded ? '▲' : '▼'}
                         </div>
                       </div>
-                    </div>
+                    </button>
 
-                    {change.guidance && <ManualGuidance topic={change.guidance} />}
+                    {/* Expanded Content */}
+                    {isExpanded && (
+                      <div className="px-6 pb-6 space-y-6 border-t-2 border-current pt-6">
+                        {/* Old vs New Comparison */}
+                        <div className="grid md:grid-cols-2 gap-4">
+                          <div className="bg-white rounded-lg p-4 border-2 border-gray-300">
+                            <div className="font-semibold text-gray-700 mb-2 flex items-center gap-2">
+                              <Minus className="w-4 h-4" />
+                              OLD RULE: {change.oldRule}
+                            </div>
+                            <p className="text-gray-600">{change.oldText}</p>
+                            <a
+                              href={change.oldRuleUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-blue-600 hover:text-blue-800 text-sm mt-2 inline-flex items-center gap-1"
+                            >
+                              View PDF <ArrowRight className="w-3 h-3" />
+                            </a>
+                          </div>
+                          <div className={`bg-white rounded-lg p-4 border-2 ${colors.border}`}>
+                            <div className={`font-semibold ${colors.text} mb-2 flex items-center gap-2`}>
+                              <TrendingUp className="w-4 h-4" />
+                              NEW RULE: {change.newRule}
+                            </div>
+                            <p className="text-gray-700">{change.newText}</p>
+                            <a
+                              href={change.newRuleUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-blue-600 hover:text-blue-800 text-sm mt-2 inline-flex items-center gap-1"
+                            >
+                              View PDF <ArrowRight className="w-3 h-3" />
+                            </a>
+                          </div>
+                        </div>
 
-                    {/* Action Required */}
-                    <div className={`${colors.badge} rounded-lg p-4`}>
-                      <div className="font-semibold text-gray-800 mb-2 flex items-center gap-2">
-                        <CheckCircle className="w-5 h-5" />
-                        ACTION REQUIRED
-                      </div>
-                      <p className="text-gray-700">{change.action}</p>
-                    </div>
+                        {/* Visual Comparison */}
+                        <div className="bg-white rounded-lg p-4">
+                          <div className="font-semibold text-gray-700 mb-3">Quick Visual</div>
+                          <div className="flex items-center justify-center gap-3 md:gap-6">
+                            <div className="text-center">
+                              <div className="text-lg md:text-3xl mb-2">{change.visual.old}</div>
+                              <div className="text-sm text-gray-600">Before</div>
+                            </div>
+                            <ArrowRight className="w-6 h-6 md:w-8 md:h-8 flex-shrink-0 text-gray-400" />
+                            <div className="text-center">
+                              <div className="text-lg md:text-3xl mb-2">{change.visual.new}</div>
+                              <div className="text-sm text-gray-700 font-semibold">After</div>
+                            </div>
+                          </div>
+                        </div>
 
-                    {/* Source Attribution */}
-                    {change.source && (
-                      <div className="text-xs text-gray-600 italic">
-                        Source: {change.source}
+                        {change.guidance && <ManualGuidance topic={change.guidance} />}
+
+                        {/* Action Required */}
+                        <div className={`${colors.badge} rounded-lg p-4`}>
+                          <div className="font-semibold text-gray-800 mb-2 flex items-center gap-2">
+                            <CheckCircle className="w-5 h-5" />
+                            ACTION REQUIRED
+                          </div>
+                          <p className="text-gray-700">{change.action}</p>
+                        </div>
+
+                        {/* Source Attribution */}
+                        {change.source && (
+                          <div className="text-xs text-gray-600 italic">
+                            Source: {change.source}
+                          </div>
+                        )}
                       </div>
                     )}
                   </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
+                );
+              })}
+            </div>
 
-        <ManualUpdates />
+          </>
+        )}
 
         {/* Important Notes */}
         <div className="bg-gradient-to-r from-amber-50 to-amber-100 border-2 border-amber-300 rounded-xl p-6">
@@ -1418,7 +1416,7 @@ const AFCRulesInfographic = () => {
                 <li>Always consult LARA directly for official guidance and clarifications</li>
                 <li>Facilities licensed before specific dates may have grandfathered provisions</li>
                 <li>Implementation timelines may vary - contact your LARA consultant</li>
-                <li>Click each card to see detailed old vs. new rule comparisons</li>
+                <li>Click any card to see what changed and where it comes from</li>
                 <li>This knowledge resource sponsored by <a href="https://jirehdigitalsolutions.com/" target="_blank" rel="noopener noreferrer" className="text-amber-900 font-semibold hover:text-amber-700 underline">Jireh Digital Solutions</a></li>
               </ul>
               <p className="text-xs text-amber-600 text-right mt-2">v1.3.0</p>

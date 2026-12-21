@@ -15,7 +15,7 @@ describe('AFCRulesInfographic', () => {
 
     it('renders the subtitle', () => {
       render(<AFCRulesInfographic />);
-      expect(screen.getByText('November 2025 Unified Ruleset - Interactive Impact Analysis')).toBeInTheDocument();
+      expect(screen.getByText('November 2025 Unified Ruleset & October 2026 Technical Assistance Manual - Interactive Analysis')).toBeInTheDocument();
     });
 
     it('renders all four facility type buttons', () => {
@@ -214,6 +214,48 @@ describe('AFCRulesInfographic', () => {
       expect(sponsorLink).toHaveAttribute('target', '_blank');
       expect(sponsorLink).toHaveAttribute('rel', 'noopener noreferrer');
       expect(sponsorLink).toHaveAttribute('href', 'https://jirehdigitalsolutions.com/');
+    });
+  });
+
+  describe('Navigation', () => {
+    afterEach(() => {
+      window.location.hash = '';
+    });
+
+    const siteNav = () => screen.getByRole('navigation', { name: 'Site sections' });
+
+    it('opens on the rules, with the manual updates one click away', async () => {
+      render(<AFCRulesInfographic />);
+      expect(screen.queryByText('October 2026 Manual Updates')).not.toBeInTheDocument();
+
+      fireEvent.click(within(siteNav()).getByText('October 2026 Manual'));
+
+      expect(await screen.findByText('October 2026 Manual Updates')).toBeInTheDocument();
+      expect(screen.queryByText('Family Home')).not.toBeInTheDocument();
+      expect(within(siteNav()).getByText('October 2026 Manual').closest('a')).toHaveAttribute('aria-current', 'page');
+    });
+
+    it('opens the manual updates directly from a shared link', () => {
+      window.location.hash = '#october-2026-manual';
+      render(<AFCRulesInfographic />);
+      expect(screen.getByText('October 2026 Manual Updates')).toBeInTheDocument();
+    });
+
+    it('keeps on-site navigation in the same tab and source documents in new ones', () => {
+      render(<AFCRulesInfographic />);
+      within(siteNav())
+        .getAllByRole('link')
+        .forEach((link) => {
+          expect(link).toHaveAttribute('href', expect.stringMatching(/^#/));
+          expect(link).not.toHaveAttribute('target');
+        });
+
+      const documents = within(screen.getByText('Official LARA documents (PDF):').parentElement!).getAllByRole('link');
+      expect(documents).toHaveLength(3);
+      documents.forEach((link) => {
+        expect(link).toHaveAttribute('href', expect.stringMatching(/^https:\/\/www\.michigan\.gov\/.*\.pdf$/));
+        expect(link).toHaveAttribute('target', '_blank');
+      });
     });
   });
 
