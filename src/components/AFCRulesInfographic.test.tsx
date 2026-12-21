@@ -28,8 +28,8 @@ describe('AFCRulesInfographic', () => {
 
     it('renders capacity labels for each facility type', () => {
       render(<AFCRulesInfographic />);
-      expect(screen.getByText('1-6 residents')).toBeInTheDocument();
-      expect(screen.getByText('7-12 residents')).toBeInTheDocument();
+      expect(screen.getByText('Up to 6 residents')).toBeInTheDocument();
+      expect(screen.getByText('Up to 12 residents')).toBeInTheDocument();
       expect(screen.getByText('13-20 residents')).toBeInTheDocument();
       expect(screen.getByText('21+ residents')).toBeInTheDocument();
     });
@@ -104,7 +104,7 @@ describe('AFCRulesInfographic', () => {
       fireEvent.click(trainingCard!);
 
       expect(screen.getByText('ACTION REQUIRED')).toBeInTheDocument();
-      expect(screen.getByText(/Register for training notifications/)).toBeInTheDocument();
+      expect(screen.getByText(/keep proof of completion/)).toBeInTheDocument();
     });
 
     it('collapses an expanded card when clicked again', () => {
@@ -163,15 +163,20 @@ describe('AFCRulesInfographic', () => {
   });
 
   describe('Impact Counts', () => {
-    it('displays correct impact counts for Small Group Home', () => {
+    it.each([
+      ['Family Home', 4, 8, 4, 1],
+      ['Small Group Home', 3, 4, 6, 2],
+      ['Large Group Home', 3, 5, 4, 1],
+      ['Congregate Facility', 3, 6, 4, 1],
+    ])('displays correct impact counts for %s', (facility, high, medium, beneficial, none) => {
       render(<AFCRulesInfographic />);
+      fireEvent.click(screen.getByText(facility));
 
-      // Small Group Home has: 4 high, 4 medium, 6 beneficial, 1 none
-      // (food-labeling card split into Nutrition Standards + Food Service Requirements)
-      const allFours = screen.getAllByText('4');
-      expect(allFours.length).toBeGreaterThanOrEqual(2); // high (4) and medium (4)
-      expect(screen.getByText('6')).toBeInTheDocument(); // beneficial
-      expect(screen.getByText('1')).toBeInTheDocument(); // none
+      const countFor = (label: string) => screen.getByText(label).previousElementSibling;
+      expect(countFor('High Impact')).toHaveTextContent(String(high));
+      expect(countFor('Medium Impact')).toHaveTextContent(String(medium));
+      expect(countFor('Beneficial')).toHaveTextContent(String(beneficial));
+      expect(countFor('No Change')).toHaveTextContent(String(none));
     });
   });
 
@@ -209,6 +214,26 @@ describe('AFCRulesInfographic', () => {
       expect(sponsorLink).toHaveAttribute('target', '_blank');
       expect(sponsorLink).toHaveAttribute('rel', 'noopener noreferrer');
       expect(sponsorLink).toHaveAttribute('href', 'https://jirehdigitalsolutions.com/');
+    });
+  });
+
+  describe('Technical Assistance Manual', () => {
+    it("shows the manual's guidance, linked to its page, on an expanded card", () => {
+      render(<AFCRulesInfographic />);
+      fireEvent.click(screen.getByText('AFC New Provider Training Required').closest('button')!);
+
+      expect(screen.getByText("What the state's manual adds")).toBeInTheDocument();
+      // Printed page 28 is page 29 of the PDF
+      expect(screen.getByText('Manual p. 28')).toHaveAttribute('href', expect.stringMatching(/10-2026\.pdf#page=29$/));
+    });
+
+    it('omits the guidance block when the manual adds nothing to a rule', () => {
+      render(<AFCRulesInfographic />);
+      fireEvent.click(screen.getByText('Family Home'));
+      fireEvent.click(screen.getByText(/Wheelchair/).closest('button')!);
+
+      expect(screen.getByText('ACTION REQUIRED')).toBeInTheDocument();
+      expect(screen.queryByText("What the state's manual adds")).not.toBeInTheDocument();
     });
   });
 
