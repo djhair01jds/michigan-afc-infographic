@@ -302,10 +302,20 @@ describe('AFCRulesInfographic', () => {
       }
     );
 
+    it('opens the previous rules at the cited page too', () => {
+      render(<AFCRulesInfographic />);
+      fireEvent.click(screen.getByText('Enhanced Staff Training Requirements').closest('button')!);
+      expect(screen.getByText('R 400.14204, PDF page 11')).toHaveAttribute(
+        'href',
+        '/small_group_home_rules.pdf#page=11'
+      );
+    });
+
     it('opens the whole document when a card cites no single previous rule', () => {
       render(<AFCRulesInfographic />);
-      fireEvent.click(screen.getByText('Residents May Use Their Own Furniture').closest('button')!);
-      expect(screen.getByText('Previous rules (whole PDF)')).toHaveAttribute('href', '/small_group_home_rules.pdf');
+      fireEvent.click(screen.getByText('Family Home'));
+      fireEvent.click(screen.getByText('AFC New Provider Training Required').closest('button')!);
+      expect(screen.getByText('Previous rules (whole PDF)')).toHaveAttribute('href', '/family_home_rules.pdf');
     });
   });
 
