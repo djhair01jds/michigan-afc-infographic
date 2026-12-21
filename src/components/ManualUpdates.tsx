@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { BookOpen, Mail } from 'lucide-react';
-import { MANUAL_EDITION, MANUAL_URL, PREVIOUS_MANUAL_URL, manualPageUrl, pdfPageUrl } from '../data/manual';
+import { MANUAL_EDITION, MANUAL_URL, PREVIOUS_MANUAL_URL, manualPageUrl, printedPageUrl } from '../data/manual';
 import { rulesetLinks } from '../data/rulePages';
 import { ManualQuote, ManualUpdate, manualUpdates } from '../data/manualUpdates';
 import RuleLinks from './RuleLinks';
@@ -29,7 +29,7 @@ const UpdateDetails = ({ update }: { update: ManualUpdate }) => (
         <Quote
           heading="June 2026 manual"
           quote={update.before}
-          href={pdfPageUrl(PREVIOUS_MANUAL_URL, update.before.page)}
+          href={printedPageUrl(PREVIOUS_MANUAL_URL, update.before.page)}
         />
       )}
       <div className="space-y-4">

@@ -295,7 +295,8 @@ describe('AFCRulesInfographic', () => {
 
           expect(links).toHaveLength(cited.length);
           links.forEach((link) => {
-            expect(link).toHaveAttribute('href', expect.stringMatching(/AFC-Ruleset-Final\.pdf#page=\d+$/));
+            const page = link.textContent!.match(/PDF page (\d+)/)![1];
+            expect(link.getAttribute('href')).toMatch(new RegExp(`AFC-Ruleset-Final\\.pdf#page=${page}$`));
           });
         });
       }

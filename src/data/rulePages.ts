@@ -1,4 +1,4 @@
-import { RULESET_URL, pdfPageUrl } from './manual';
+import { RULESET_URL } from './manual';
 
 /**
  * PDF page on which each cited rule starts in the state's current ruleset file
@@ -114,7 +114,7 @@ const linksFor = (rule: string, pdfUrl: string, pages: Record<string, number>): 
     .filter((citation) => citation in pages)
     .map((citation) => ({
       label: `${citation}, PDF page ${pages[citation]}`,
-      url: pdfPageUrl(pdfUrl, pages[citation]),
+      url: `${pdfUrl}#page=${pages[citation]}`,
     }));
 
 /** One link per rule cited, each opening the ruleset at the page where that rule starts. */
