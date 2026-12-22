@@ -36,7 +36,7 @@ export const juneUpdates: ManualUpdate[] = [
     change: 'Tighter',
     appliesTo: 'All facility types',
     summary:
-      "The person you name to cover a temporary absence must meet the licensee or administrator's training and health screening requirements. That was only a recommendation before.",
+      "The person you name to cover a temporary absence must meet the licensee or administrator's training and health screening requirements. Before, LARA only recommended that they meet the licensee's qualifications.",
     before: {
       section: 'Recommendations',
       page: 26,
@@ -156,7 +156,7 @@ export const juneUpdates: ManualUpdate[] = [
     ],
     keyElements: [
       { text: "Safekeeping means you do not manage the funds, cannot get into the account, and do not know the PIN." },
-      { label: 'Must', text: 'Stay within $400 per resident if you use the card to buy things or withdraw cash for the resident.' },
+      { label: 'Must', text: 'Keep what you can access or manage to $400 per resident, after charges owed are paid, if you use the card for the resident.' },
       { label: 'Recommended', text: 'Document which arrangement applies, with written acknowledgment from the resident or their designated representative.' },
       { label: 'Recommended', text: 'Set up internal procedures that prevent unauthorized access to PINs and accounts.' },
     ],
@@ -202,7 +202,7 @@ export const juneUpdates: ManualUpdate[] = [
     title: 'Older Family Homes With 3 or 4 Beds in a Room',
     rule: 'R 400.659(5)',
     change: 'Variance route explained',
-    appliesTo: 'Family homes licensed on or before May 24, 1994, with a license in continuous effect',
+    appliesTo: 'Family homes licensed on or before May 24, 1994, with a license in continuous effect through November 3, 2025',
     summary: 'These homes may apply for a variance to the limit on beds in one bedroom. Follow the current rule until it is approved.',
     before: null,
     after: [
@@ -226,7 +226,7 @@ export const juneUpdates: ManualUpdate[] = [
     change: 'Time frame explained',
     appliesTo: 'All facility types',
     summary:
-      'There is no fixed deadline. For critical medication, contact the health care professional immediately or as soon as possible.',
+      'There is no fixed deadline. For critical medication, contact the health care professional immediately or as soon as possible. For other medication, the same day or next business day is often reasonable if the resident is not at risk.',
     before: null,
     after: [
       {

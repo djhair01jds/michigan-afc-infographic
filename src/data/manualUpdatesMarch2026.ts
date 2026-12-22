@@ -1,4 +1,4 @@
-import { ManualUpdate, PART_7_HOMES } from './manualUpdateTypes';
+import { HARDWIRED_ALARM_HOMES, ManualUpdate } from './manualUpdateTypes';
 
 /**
  * What LARA changed between the December 19, 2025 and March 25, 2026 editions of the
@@ -12,7 +12,7 @@ export const marchUpdates: ManualUpdate[] = [
     change: 'Clarified',
     appliesTo: 'All facility types',
     summary:
-      'People who stay to support one resident do not count as occupants, so they do not affect your licensed capacity.',
+      'Visiting professionals, and family of a hospice resident at the end of life, may stay overnight to support that resident. They do not count as occupants or affect your licensed capacity.',
     before: null,
     after: [
       {
@@ -74,7 +74,8 @@ export const marchUpdates: ManualUpdate[] = [
     keyElements: [
       { label: 'Must', text: "Contact your licensing consultant if a health care professional has documented in writing that evacuating may harm a resident's health." },
       { label: 'Must', text: "Record medical restrictions and approved accommodations in the resident's assessment plan." },
-      { label: 'Must', text: 'Include setting off the alarm, helping residents evacuate, and moving to a safe place outside.' },
+      { label: 'Must', text: 'Practice setting off the alarm, helping residents evacuate, and moving to a safe place outside.' },
+      { label: 'Must', text: 'Practice staff duties such as checking bedrooms and bathrooms, accounting for every resident, and calling emergency services if needed.' },
       { label: 'Assessed', text: 'Consultants may compare drill records with your resident roster and look for residents who are routinely left out without documentation.' },
     ],
   },
@@ -201,7 +202,7 @@ export const marchUpdates: ManualUpdate[] = [
     change: 'Clarified',
     appliesTo: 'All facility types where staff sleep overnight',
     summary:
-      'Staff may sleep overnight if they can wake and respond. Some residents need awake staff, and you are expected to work out which applies.',
+      'Staff may sleep overnight if they can wake and respond. If residents need frequent or continuous care at night, you may also need awake staff.',
     before: null,
     after: [
       {
@@ -386,7 +387,7 @@ export const marchUpdates: ManualUpdate[] = [
     title: 'Wireless Smoke Alarms',
     rule: 'R 400.715(2), R 400.727(7)',
     change: 'Conditions explained',
-    appliesTo: `Homes with special certification for 4 to 6 residents. Also: ${PART_7_HOMES}`,
+    appliesTo: `Homes with special certification for 4 to 6 residents. Also: ${HARDWIRED_ALARM_HOMES}`,
     summary: 'Wireless alarms are acceptable if they are listed as one interconnected system and set each other off.',
     before: null,
     after: [
@@ -403,14 +404,14 @@ export const marchUpdates: ManualUpdate[] = [
       { label: 'Must', text: 'Alarms go in the same places a hardwired system would need them.' },
       { label: 'Assessed', text: 'Consultants may look for a UL or ETL mark, review documents showing the devices work together, and set off one alarm to test the rest.' },
     ],
-    note: 'The same guidance appears twice in the manual, once for each rule.',
+    note: 'The same guidance appears twice in the manual, once for each rule. An addition to a home that is already licensed needs to meet R 400.727(6) only in the added part.',
   },
   {
     id: 'march-alarm-checks',
     title: 'How Consultants Check Smoke Alarms',
     rule: 'R 400.715(1), R 400.727(6)',
     change: 'Inspection steps published',
-    appliesTo: `Homes with special certification for 4 to 6 residents. Also: ${PART_7_HOMES}`,
+    appliesTo: `Homes with special certification for 4 to 6 residents. Also: ${HARDWIRED_ALARM_HOMES}`,
     summary: 'LARA now describes what a consultant may look at on your smoke alarms, which you can use as a self-check.',
     before: null,
     after: [

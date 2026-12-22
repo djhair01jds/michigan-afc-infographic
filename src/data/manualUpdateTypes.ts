@@ -35,3 +35,7 @@ export interface ManualUpdate {
 /** Who Part 7 of the ruleset applies to. */
 export const PART_7_HOMES =
   'Family homes, and small group homes with 6 or fewer residents, licensed after March 27, 1980';
+
+/** R 400.727(6) and (7) reach only these homes, not every Part 7 home. */
+export const HARDWIRED_ALARM_HOMES =
+  'Family homes, and small group homes with 6 or fewer residents, that are newly built, newly licensed or converted, or that change license type or licensee';
