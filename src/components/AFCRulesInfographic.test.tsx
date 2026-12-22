@@ -15,7 +15,7 @@ describe('AFCRulesInfographic', () => {
 
     it('renders the subtitle', () => {
       render(<AFCRulesInfographic />);
-      expect(screen.getByText('November 2025 Unified Ruleset & October 2026 Technical Assistance Manual - Interactive Analysis')).toBeInTheDocument();
+      expect(screen.getByText('November 2025 Unified Ruleset & Technical Assistance Manuals (December 2025 to October 2026) - Interactive Analysis')).toBeInTheDocument();
     });
 
     it('renders all four facility type buttons', () => {

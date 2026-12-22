@@ -59,6 +59,7 @@ export const manualEditions: ManualEdition[] = [
 ];
 
 export const CURRENT_EDITION = manualEditions[0];
+export const FIRST_EDITION = manualEditions[manualEditions.length - 1];
 
 export const totalUpdates = manualEditions.reduce((total, { updates }) => total + updates.length, 0);
 

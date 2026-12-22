@@ -9,6 +9,7 @@ import ViewNav from './ViewNav';
 import { useHashView } from './useHashView';
 import { GuidanceTopic, MANUAL_EDITION, MANUAL_URL, RULESET_URL } from '../data/manual';
 import { previousRuleLinks, rulesetLinks } from '../data/rulePages';
+import { CURRENT_EDITION, FIRST_EDITION } from '../data/manualEditions';
 
 type FacilityType = 'family' | 'small' | 'large' | 'congregate';
 
@@ -1145,7 +1146,7 @@ const AFCRulesInfographic = () => {
             </h1>
           </div>
           <p className="text-base md:text-xl text-gray-600 max-w-5xl mx-auto">
-            November 2025 Unified Ruleset &amp; October 2026 Technical Assistance Manual - Interactive Analysis
+            November 2025 Unified Ruleset &amp; Technical Assistance Manuals ({FIRST_EDITION.name} to {CURRENT_EDITION.name}) - Interactive Analysis
           </p>
           <SourceDocuments />
         </header>
