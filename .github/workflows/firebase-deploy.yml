@@ -18,6 +18,10 @@ jobs:
       - name: Install dependencies
         run: npm ci
         
+      # A failing test stops the job here, so nothing is published
+      - name: Run tests
+        run: npm test -- --watchAll=false
+
       - name: Build
         run: npm run build
         env:
