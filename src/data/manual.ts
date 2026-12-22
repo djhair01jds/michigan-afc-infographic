@@ -82,7 +82,7 @@ export const manualGuidance: Record<GuidanceTopic, GuidancePoint[]> = {
     { kind: 'Technical assistance', page: 104, text: 'If your admission or discharge policy changes, tell your licensing consultant within 10 business days. The division offers templates for both policies.' },
   ],
   visitation: [
-    { kind: 'Technical assistance', page: 14, text: 'Visiting nurses, hospice staff and clergy who stay to support a resident are not counted as occupants. Neither are family members staying with a resident at the end of life.' },
+    { kind: 'Technical assistance', page: 14, text: 'Visiting nurses, hospice staff and clergy who stay to support a resident are not counted as occupants. Neither are family members staying with a hospice resident at the end of life.' },
   ],
   hygiene: [
     { kind: 'Technical assistance', page: 95, text: "Ways to help residents get supplies include buying items with the resident's own funds, helping them shop or order, working with family or guardians, and keeping common supplies in the home." },
@@ -135,6 +135,6 @@ export const manualGuidance: Record<GuidanceTopic, GuidancePoint[]> = {
   ],
   residentRights: [
     { kind: 'Technical assistance', page: 98, text: 'A locked fence around the whole facility limits freedom of movement and is not allowed without an approved rule variance.' },
-    { kind: 'Technical assistance', page: 99, text: 'Recording in common areas requires written acknowledgment. A camera you install in a resident room needs a medical or behavioral reason and an approved variance.' },
+    { kind: 'Technical assistance', page: 99, text: 'Recording in common areas requires written acknowledgment. A camera you install in a resident room should be for a medical or behavioral reason and needs an approved variance.' },
   ],
 };

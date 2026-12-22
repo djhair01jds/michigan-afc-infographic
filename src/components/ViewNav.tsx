@@ -1,6 +1,6 @@
 import React from 'react';
 import { BookOpen, Scale } from 'lucide-react';
-import { manualUpdates } from '../data/manualUpdates';
+import { totalUpdates } from '../data/manualEditions';
 import { View, VIEW_HASHES } from './useHashView';
 
 const views = [
@@ -13,8 +13,8 @@ const views = [
   {
     key: 'manual' as View,
     icon: BookOpen,
-    title: 'October 2026 Manual',
-    description: `${manualUpdates.length} changes to the state's guidance`,
+    title: 'Manual Updates',
+    description: `${totalUpdates} changes to the state's guidance, up to October 2026`,
   },
 ];
 

@@ -32,7 +32,7 @@ interface RuleCard {
 }
 
 const AFCRulesInfographic = () => {
-  const view = useHashView();
+  const { view, edition } = useHashView();
   const [selectedFacility, setSelectedFacility] = useState<FacilityType>('small');
   const [expandedChange, setExpandedChange] = useState<string | null>(null);
   const [hasOpenedContent, setHasOpenedContent] = useState(false);
@@ -215,12 +215,12 @@ const AFCRulesInfographic = () => {
         oldRuleUrl: "/family_home_rules.pdf",
         newRule: "R 400.725(5)",
         oldText: "At least 1 ramp at a primary exit from the first floor for homes with residents who regularly require wheelchairs",
-        newText: "Homes with residents who regularly require wheelchairs must have ramps at 2 approved means of egress from the first floor. A ramp isn't needed where the exit door is level with the walkway. Ramps built on or after November 3, 2025 must also comply with R 400.647(10).",
+        newText: "Homes licensed after March 27, 1980 with residents who regularly require wheelchairs must have ramps at 2 approved means of egress from the first floor. A ramp isn't needed where the exit door is level with the walkway. Homes licensed on or before that date follow R 400.737(6), which requires ramps at the primary and secondary exits and has no level-door exception. Ramps built on or after November 3, 2025 must also comply with R 400.647(10).",
         impact: "medium",
         visual: { old: "♿ 1 Ramp", new: "♿ 2 Ramps Required" },
         timeline: "If applicable",
         cost: "$2,000-10,000+",
-        action: "If you serve wheelchair users, provide ramps (or level exits) at 2 approved first-floor exits",
+        action: "If you serve wheelchair users, provide ramps at 2 approved first-floor exits; a level exit can replace a ramp only if your home was licensed after March 27, 1980",
         source: "LARA Key Highlight #14"
       },
       {
@@ -231,7 +231,7 @@ const AFCRulesInfographic = () => {
         oldRuleUrl: "/family_home_rules.pdf",
         newRule: "R 400.677(1)-(3)",
         oldText: "Opportunity for daily bathing, shaving, grooming and laundering clothes; no list of supplies",
-        newText: "Residents must be offered daily bathing or showering, shaving, oral care, grooming and peri-care, and must bathe at least weekly. These supplies must be available: deodorant, feminine hygiene products, razors and shaving cream, shampoo, soap, toothpaste, toothbrushes and toilet paper. Licensees must help residents get clothing that fits, is clean and suits the season.",
+        newText: "Residents must be offered daily bathing or showering, shaving, oral care, grooming and peri-care, and must receive or have access to bathing at least weekly. These supplies must be available: deodorant, feminine hygiene products, razors and shaving cream, shampoo, soap, toothpaste, toothbrushes and toilet paper. Licensees must help residents get clothing that fits, is clean and suits the season.",
         impact: "medium",
         visual: { old: "🧴 No Supply List", new: "🧴 8 Listed Supplies" },
         timeline: "In effect since Nov 3, 2025",
@@ -351,7 +351,7 @@ const AFCRulesInfographic = () => {
         oldRuleUrl: "/family_home_rules.pdf",
         newRule: "R 400.637(4)(7)(8)",
         oldText: "No more than $200 in money and valuables held per resident, outside trust accounts; no set amount for immediate access; department form required unless a substitute was approved in writing",
-        newText: "No more than $400 per resident held outside bank accounts after charges are paid; immediate access to at least $40; full amount within 5 days of a request. Licensees may use their own form to record funds and transactions.",
+        newText: "No more than $400 per resident held outside bank accounts after charges are paid; immediate access to at least $40; full amount within 5 days of a request, except where the resident's assessment plan says otherwise. Licensees may use their own form to record funds and transactions.",
         impact: "beneficial",
         visual: { old: "💵 $200 + Department Form", new: "💰 $400/$40 + Custom Forms" },
         timeline: "In effect since Nov 3, 2025",
@@ -457,7 +457,7 @@ const AFCRulesInfographic = () => {
         oldRuleUrl: "/small_group_home_rules.pdf",
         newRule: "R 400.677(1)-(3)",
         oldText: "Daily bathing, oral and personal hygiene, and bathing at least weekly; no list of supplies",
-        newText: "Residents must be offered daily bathing or showering, shaving, oral care, grooming and peri-care, and must bathe at least weekly. These supplies must be available: deodorant, feminine hygiene products, razors and shaving cream, shampoo, soap, toothpaste, toothbrushes and toilet paper. Licensees must help residents get clothing that fits, is clean and suits the season.",
+        newText: "Residents must be offered daily bathing or showering, shaving, oral care, grooming and peri-care, and must receive or have access to bathing at least weekly. These supplies must be available: deodorant, feminine hygiene products, razors and shaving cream, shampoo, soap, toothpaste, toothbrushes and toilet paper. Licensees must help residents get clothing that fits, is clean and suits the season.",
         impact: "medium",
         visual: { old: "🧴 No Supply List", new: "🧴 8 Listed Supplies" },
         timeline: "In effect since Nov 3, 2025",
@@ -560,7 +560,7 @@ const AFCRulesInfographic = () => {
         oldRuleUrl: "/small_group_home_rules.pdf",
         newRule: "R 400.637(4)(7)(8)",
         oldText: "No more than $200 in resident funds outside bank accounts; immediate access to at least $20; department form required unless a substitute was approved in writing",
-        newText: "No more than $400 per resident held outside bank accounts after charges are paid; immediate access to at least $40; full amount within 5 days of a request. Licensees may use their own form to record funds and transactions.",
+        newText: "No more than $400 per resident held outside bank accounts after charges are paid; immediate access to at least $40; full amount within 5 days of a request, except where the resident's assessment plan says otherwise. Licensees may use their own form to record funds and transactions.",
         impact: "beneficial",
         visual: { old: "💵 $200/$20 + Mandated Forms", new: "💰 $400/$40 + Custom Forms" },
         timeline: "In effect since Nov 3, 2025",
@@ -718,7 +718,7 @@ const AFCRulesInfographic = () => {
         oldRuleUrl: "/large_group_home_rules.pdf",
         newRule: "R 400.677(1)-(3)",
         oldText: "Daily bathing, oral and personal hygiene, and bathing at least weekly; no list of supplies",
-        newText: "Residents must be offered daily bathing or showering, shaving, oral care, grooming and peri-care, and must bathe at least weekly. These supplies must be available: deodorant, feminine hygiene products, razors and shaving cream, shampoo, soap, toothpaste, toothbrushes and toilet paper. Licensees must help residents get clothing that fits, is clean and suits the season.",
+        newText: "Residents must be offered daily bathing or showering, shaving, oral care, grooming and peri-care, and must receive or have access to bathing at least weekly. These supplies must be available: deodorant, feminine hygiene products, razors and shaving cream, shampoo, soap, toothpaste, toothbrushes and toilet paper. Licensees must help residents get clothing that fits, is clean and suits the season.",
         impact: "medium",
         visual: { old: "🧴 No Supply List", new: "🧴 8 Listed Supplies" },
         timeline: "In effect since Nov 3, 2025",
@@ -769,7 +769,7 @@ const AFCRulesInfographic = () => {
         oldRuleUrl: "/large_group_home_rules.pdf",
         newRule: "R 400.715(3)-(4)",
         oldText: "The large group home rules required an evacuation plan but no scored evacuation assessment; specialized programs were certified under separate rules",
-        newText: "For facilities with special certification, residents' ability to evacuate must be assessed using NFPA 101A (2022), chapter 7: within 30 days after each new admission and at least annually. Send a copy to the responsible agency and keep one for 2 years. A facility rated \"impractical\" has 6 months to improve its score or meet stricter building standards.",
+        newText: "For facilities of any type with special certification, residents' ability to evacuate must be assessed using NFPA 101A (2022), chapter 7: within 30 days after each new admission and at least annually. Send a copy to the responsible agency and keep one for 2 years. A facility rated \"impractical\" has 6 months to improve its score or meet stricter building standards.",
         impact: "medium",
         visual: { old: "📋 General Plan", new: "📋 Scored Assessments" },
         timeline: "Within 30 days of each admission; yearly",
@@ -838,7 +838,7 @@ const AFCRulesInfographic = () => {
         oldRuleUrl: "/large_group_home_rules.pdf",
         newRule: "R 400.637(4)(7)(8)",
         oldText: "No more than $200 in resident funds outside bank accounts; immediate access to at least $20; department form required unless a substitute was approved in writing",
-        newText: "No more than $400 per resident held outside bank accounts after charges are paid; immediate access to at least $40; full amount within 5 days of a request. Licensees may use their own form to record funds and transactions.",
+        newText: "No more than $400 per resident held outside bank accounts after charges are paid; immediate access to at least $40; full amount within 5 days of a request, except where the resident's assessment plan says otherwise. Licensees may use their own form to record funds and transactions.",
         impact: "beneficial",
         visual: { old: "💵 $200/$20 + Mandated Forms", new: "💰 $400/$40 + Custom Forms" },
         timeline: "In effect since Nov 3, 2025",
@@ -910,7 +910,7 @@ const AFCRulesInfographic = () => {
         oldRuleUrl: "/congregate_rules.pdf",
         newRule: "R 400.687(4)-(7)",
         oldText: "Residents had to be adequately prepared for discharge and the assessment plan updated; no set notice period or emergency discharge procedure",
-        newText: "30-day written notice is required before discharge. Earlier discharge is allowed only for documented risks, with written notice at least 24 hours before to the resident, representative, responsible agency and licensing consultant. The notice gives the reason, alternatives tried and destination if known. The resident can't leave until an appropriate setting is found.",
+        newText: "30-day written notice is required before discharge. Earlier discharge is allowed only for documented risks, with written notice at least 24 hours before to the resident, representative, responsible agency and licensing consultant. The notice gives the reason, alternatives tried and destination if known. If the resident has no representative or responsible agency, adult protective services must also be told at least 24 hours before. The resident can't be discharged until an appropriate setting is found.",
         impact: "high",
         visual: { old: "📄 No Set Notice", new: "📋 30 Days, or 24 Hours for Documented Risk" },
         timeline: "In effect since Nov 3, 2025",
@@ -945,7 +945,7 @@ const AFCRulesInfographic = () => {
         oldRuleUrl: "/congregate_rules.pdf",
         newRule: "R 400.677(1)-(3)",
         oldText: "Basic hygiene and clothing provisions required",
-        newText: "Residents must be offered daily bathing or showering, shaving, oral care, grooming and peri-care, and must bathe at least weekly. These supplies must be available: deodorant, feminine hygiene products, razors and shaving cream, shampoo, soap, toothpaste, toothbrushes and toilet paper. Licensees must help residents get clothing that fits, is clean and suits the season.",
+        newText: "Residents must be offered daily bathing or showering, shaving, oral care, grooming and peri-care, and must receive or have access to bathing at least weekly. These supplies must be available: deodorant, feminine hygiene products, razors and shaving cream, shampoo, soap, toothpaste, toothbrushes and toilet paper. Licensees must help residents get clothing that fits, is clean and suits the season.",
         impact: "medium",
         visual: { old: "🧴 Basic Items", new: "🧴 8 Listed Supplies" },
         timeline: "In effect since Nov 3, 2025",
@@ -1082,7 +1082,7 @@ const AFCRulesInfographic = () => {
         oldRuleUrl: "/congregate_rules.pdf",
         newRule: "R 400.637(4)(7)(8)",
         oldText: "No more than $400 in money and valuables held per resident; immediate access to at least $5; full amount within 5 days of a request",
-        newText: "No more than $400 per resident held outside bank accounts after charges are paid; immediate access to at least $40; full amount within 5 days of a request. Licensees may use their own form to record funds and transactions. For congregate facilities the $400 figure is not an increase.",
+        newText: "No more than $400 per resident held outside bank accounts after charges are paid; immediate access to at least $40; full amount within 5 days of a request, except where the resident's assessment plan says otherwise. Licensees may use their own form to record funds and transactions. For congregate facilities the $400 figure is not an increase.",
         impact: "beneficial",
         visual: { old: "💵 $400/$5", new: "💰 $400/$40" },
         timeline: "In effect since Nov 3, 2025",
@@ -1100,7 +1100,7 @@ const AFCRulesInfographic = () => {
         oldRuleUrl: "/congregate_rules.pdf",
         newRule: "R 400.693",
         oldText: "Since June 2023: report listed incidents to the resident's representative within 48 hours, record them on a department form, and keep records 2 years",
-        newText: "Report listed incidents to the resident's representative within 48 hours: unexpected or unnatural death, unexpected and preventable hospital admission, injury from violence or self-harm needing outside help, evacuation or 24-hour service loss from disaster or fire, and elopement. If a missing resident isn't found within 30 minutes of starting a search, call law enforcement. Send LARA a report only if it asks, electronically within 24 hours of the request.",
+        newText: "If the care agreement names a representative for the resident, report listed incidents to that person within 48 hours: unexpected or unnatural death, unexpected and preventable hospital admission, injury from violence or self-harm needing outside help, evacuation or 24-hour service loss from disaster or fire, and elopement. If a missing resident isn't found within 30 minutes of starting a search, call law enforcement. Send LARA a report only if it asks, electronically within 24 hours of the request.",
         impact: "none",
         visual: { old: "📝 48 Hours to Representative", new: "📝 Same 48 Hours" },
         timeline: "Within 48 hours of an incident",
@@ -1152,7 +1152,7 @@ const AFCRulesInfographic = () => {
 
         <ViewNav current={view} />
 
-        {view === 'manual' && <ManualUpdates onOpen={() => setHasOpenedContent(true)} />}
+        {view === 'manual' && <ManualUpdates editionId={edition} onOpen={() => setHasOpenedContent(true)} />}
 
         {view === 'rules' && (
           <>
@@ -1354,7 +1354,7 @@ const AFCRulesInfographic = () => {
                 <li>Click any card to see what changed and where it comes from</li>
                 <li>This knowledge resource sponsored by <a href="https://jirehdigitalsolutions.com/" target="_blank" rel="noopener noreferrer" className="text-amber-900 font-semibold hover:text-amber-700 underline">Jireh Digital Solutions</a></li>
               </ul>
-              <p className="text-xs text-amber-600 text-right mt-2">v1.3.0</p>
+              <p className="text-xs text-amber-600 text-right mt-2">v1.4.0</p>
             </div>
           </div>
         </div>

@@ -1,42 +1,11 @@
+import { ManualUpdate, PART_7_HOMES } from './manualUpdateTypes';
+
 /**
  * What LARA changed between the June 3 and October 7, 2026 editions of the
  * AFC Technical Assistance Manual. `quote` text is copied exactly from the manual.
  */
 
-export type GuidanceSection = 'Technical assistance' | 'Indicators' | 'Recommendations';
-
-export interface ManualQuote {
-  section: GuidanceSection;
-  /** Printed page number in the October edition, or in the June edition for `before`. */
-  page: number;
-  quote: string;
-}
-
-export interface KeyElement {
-  label?: 'Must' | 'Must not' | 'May' | 'Should' | 'Recommended' | 'Assessed';
-  text: string;
-}
-
-export interface ManualUpdate {
-  id: string;
-  title: string;
-  rule: string;
-  /** Short description of the direction of the change, shown as a badge. */
-  change: string;
-  appliesTo: string;
-  summary: string;
-  before: ManualQuote | null;
-  after: ManualQuote[];
-  keyElements: KeyElement[];
-  /** Lists the manual gives as part of the change. */
-  lists?: { heading: string; items: string[] }[];
-  note?: string;
-}
-
-const PART_7_HOMES =
-  'Family homes, and small group homes with 6 or fewer residents, licensed after March 27, 1980';
-
-export const manualUpdates: ManualUpdate[] = [
+export const octoberUpdates: ManualUpdate[] = [
   {
     id: 'update-applicant-paperwork',
     title: 'Application Paperwork Now Counts',
@@ -80,7 +49,7 @@ export const manualUpdates: ManualUpdate[] = [
     keyElements: [
       { label: 'Must', text: "The statement is signed by a licensed physician or the physician's designee." },
       { text: 'A designee is authorized by the physician and acts within their own professional scope of practice.' },
-      { text: 'A nurse you employ can still sign if the physician has authorized them and it is within their scope of practice.' },
+      { text: 'The manual does not rule out a nurse you employ, if the physician has authorized them and signing is within their scope of practice.' },
     ],
   },
   {
@@ -170,7 +139,7 @@ export const manualUpdates: ManualUpdate[] = [
     id: 'update-naloxone',
     title: 'Naloxone Without an Individual Prescription',
     rule: 'R 400.675(1)',
-    change: 'Obstacle removed',
+    change: 'Option explained',
     appliesTo: 'All facility types',
     summary:
       "LARA now explains that naloxone can be obtained for emergencies under the state's standing order. The manual does not require you to stock it.",
@@ -235,6 +204,7 @@ export const manualUpdates: ManualUpdate[] = [
       },
     ],
     keyElements: [
+      { text: 'This also covers a change in how often or at what time the medication is given.' },
       { label: 'Must', text: 'Get a clear written order with the new instructions that authorizes using the medication already dispensed.' },
       { label: 'Must', text: 'Update the medication administration record, and have staff follow it and the current order.' },
       { label: 'Must not', text: 'Remove, alter or replace the pharmacy label.' },

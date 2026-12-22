@@ -1,107 +1,151 @@
 import React, { useState } from 'react';
 import { BookOpen, Mail } from 'lucide-react';
-import { MANUAL_EDITION, MANUAL_URL, PREVIOUS_MANUAL_URL, manualPageUrl, printedPageUrl } from '../data/manual';
+import { manualPageUrl, printedPageUrl } from '../data/manual';
 import { rulesetLinks } from '../data/rulePages';
-import { ManualQuote, ManualUpdate, manualUpdates } from '../data/manualUpdates';
+import { CURRENT_EDITION, EditionId, ManualEdition, manualEditions, previousEdition } from '../data/manualEditions';
+import { ManualQuote, ManualUpdate } from '../data/manualUpdateTypes';
+import DecemberGuidance from './DecemberGuidance';
+import EditionNav from './EditionNav';
 import RuleLinks from './RuleLinks';
 
 const CONTACT_EMAIL = 'hello@jirehdigitalsolutions.com';
 
-const Quote = ({ heading, quote, href }: { heading: string; quote: ManualQuote; href: string }) => (
+const linkClasses = 'text-blue-700 hover:text-blue-900 underline';
+
+const Quote = ({ heading, quote, edition }: { heading: string; quote: ManualQuote; edition: ManualEdition }) => (
   <div className="bg-gray-50 rounded-lg p-4 border border-gray-300">
     <div className="font-semibold text-gray-700 mb-2">{heading}</div>
     <blockquote className="text-gray-700">“{quote.quote}”</blockquote>
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="text-blue-700 hover:text-blue-900 underline text-sm mt-2 inline-block"
-    >
-      {quote.section}, p. {quote.page}
-    </a>
+    <div className="text-sm mt-2 space-y-1">
+      <a
+        href={printedPageUrl(edition.url, quote.page)}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={`${linkClasses} block`}
+      >
+        {quote.section}, p. {quote.page}
+      </a>
+      {quote.currentPage && (
+        <a
+          href={manualPageUrl(quote.currentPage)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`${linkClasses} block`}
+        >
+          Same wording in the {CURRENT_EDITION.name} manual, p. {quote.currentPage}
+        </a>
+      )}
+    </div>
   </div>
 );
 
-const UpdateDetails = ({ update }: { update: ManualUpdate }) => (
-  <div className="px-4 md:px-6 pb-6 space-y-5">
-    <div className={`grid items-start gap-4 ${update.before ? 'md:grid-cols-2' : ''}`}>
-      {update.before && (
-        <Quote
-          heading="June 2026 manual"
-          quote={update.before}
-          href={printedPageUrl(PREVIOUS_MANUAL_URL, update.before.page)}
-        />
-      )}
-      <div className="space-y-4">
-        {update.after.map((quote) => (
-          <Quote
-            key={quote.quote}
-            heading={update.before ? 'October 2026 manual' : 'New in the October 2026 manual'}
-            quote={quote}
-            href={manualPageUrl(quote.page)}
-          />
-        ))}
-      </div>
-    </div>
+const UpdateDetails = ({ update, edition }: { update: ManualUpdate; edition: ManualEdition }) => {
+  const previous = previousEdition(edition.id);
 
-    {update.lists?.map((list) => (
-      <div key={list.heading}>
-        <h4 className="font-semibold text-gray-800 mb-2">{list.heading}</h4>
+  return (
+    <div className="px-4 md:px-6 pb-6 space-y-5">
+      <div className={`grid items-start gap-4 ${update.before ? 'md:grid-cols-2' : ''}`}>
+        {update.before && previous && (
+          <Quote heading={`${previous.name} manual`} quote={update.before} edition={previous} />
+        )}
+        <div className="space-y-4">
+          {update.after.map((quote) => (
+            <Quote
+              key={quote.quote}
+              heading={`${update.before ? '' : 'New in the '}${edition.name} manual`}
+              quote={quote}
+              edition={edition}
+            />
+          ))}
+        </div>
+      </div>
+
+      {update.lists?.map((list) => (
+        <div key={list.heading}>
+          <h4 className="font-semibold text-gray-800 mb-2">{list.heading}</h4>
+          <ul className="list-disc pl-5 space-y-1 text-gray-700">
+            {list.items.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+
+      <div className="bg-indigo-50 rounded-lg p-4">
+        <h4 className="font-semibold text-indigo-900 mb-2">Key points</h4>
         <ul className="list-disc pl-5 space-y-1 text-gray-700">
-          {list.items.map((item) => (
-            <li key={item}>{item}</li>
+          {update.keyElements.map((element) => (
+            <li key={element.text}>
+              {element.label && <strong>{element.label}: </strong>}
+              {element.text}
+            </li>
           ))}
         </ul>
       </div>
-    ))}
 
-    <div className="bg-indigo-50 rounded-lg p-4">
-      <h4 className="font-semibold text-indigo-900 mb-2">Key points</h4>
-      <ul className="list-disc pl-5 space-y-1 text-gray-700">
-        {update.keyElements.map((element) => (
-          <li key={element.text}>
-            {element.label && <strong>{element.label}: </strong>}
-            {element.text}
-          </li>
-        ))}
-      </ul>
+      <div>
+        <h4 className="font-semibold text-gray-800">Read the rule</h4>
+        <RuleLinks links={rulesetLinks(update.rule)} />
+      </div>
+
+      {update.note && <p className="text-sm text-gray-700">{update.note}</p>}
     </div>
+  );
+};
 
-    <div>
-      <h4 className="font-semibold text-gray-800">Read the rule</h4>
-      <RuleLinks links={rulesetLinks(update.rule)} />
+const EditionIntro = ({ edition }: { edition: ManualEdition }) => {
+  const previous = previousEdition(edition.id);
+  const isCurrent = edition.id === CURRENT_EDITION.id;
+
+  return (
+    <div className="space-y-2 text-gray-700">
+      <p>
+        LARA dated this edition of its{' '}
+        <a href={edition.url} target="_blank" rel="noopener noreferrer" className={linkClasses}>
+          AFC Technical Assistance Manual
+        </a>{' '}
+        {edition.date}.{' '}
+        {previous
+          ? `The rules themselves did not change. These are the ${edition.updates.length} places where the state's guidance about them did, compared with the ${previous.name} edition. Small corrections and link changes are left out.`
+          : 'It is the earliest edition we have found for the November 2025 rules, so there is no earlier one to compare it with.'}
+      </p>
+      {previous && !isCurrent && (
+        <p>
+          <strong>Still current:</strong> every passage quoted from this edition appears word for word in the {CURRENT_EDITION.name}{' '}
+          manual, and each one links to its page there.
+        </p>
+      )}
+      {edition.note && <p>{edition.note}</p>}
     </div>
+  );
+};
 
-    {update.note && <p className="text-sm text-gray-700">{update.note}</p>}
-  </div>
-);
+interface ManualUpdatesProps {
+  editionId?: EditionId;
+  onOpen?: () => void;
+}
 
-/** The October 2026 changes to LARA's guidance, independent of the selected facility type. */
-const ManualUpdates = ({ onOpen }: { onOpen?: () => void }) => {
+/** The changes to LARA's guidance, one edition at a time, independent of the selected facility type. */
+const ManualUpdates = ({ editionId = CURRENT_EDITION.id, onOpen }: ManualUpdatesProps) => {
   const [openId, setOpenId] = useState<string | null>(null);
+  const edition = manualEditions.find(({ id }) => id === editionId) ?? CURRENT_EDITION;
 
   return (
     <section
-      aria-labelledby="october-2026-heading"
+      aria-labelledby="manual-updates-heading"
       className="bg-white border-2 border-indigo-300 rounded-xl p-4 md:p-6 space-y-4"
     >
-      <div className="space-y-2">
-        <h2 id="october-2026-heading" className="text-2xl font-bold text-indigo-900 flex items-center gap-3">
-          <BookOpen className="w-7 h-7 flex-shrink-0" />
-          October 2026 Manual Updates
-        </h2>
-        <p className="text-gray-700">
-          LARA revised its{' '}
-          <a href={MANUAL_URL} target="_blank" rel="noopener noreferrer" className="text-blue-700 hover:text-blue-900 underline">
-            AFC Technical Assistance Manual
-          </a>{' '}
-          on {MANUAL_EDITION}. The rules themselves did not change. These are the {manualUpdates.length} places where the
-          state's guidance about them did, compared with the June 2026 edition.
-        </p>
-      </div>
+      <EditionNav current={edition.id} />
+      <h2 id="manual-updates-heading" className="text-2xl font-bold text-indigo-900 flex items-center gap-3">
+        <BookOpen className="w-7 h-7 flex-shrink-0" />
+        {edition.name} Manual {edition.updates.length > 0 ? 'Updates' : 'Guidance'}
+      </h2>
+      <EditionIntro edition={edition} />
+
+      {edition.id === 'december-2025' && <DecemberGuidance manualUrl={edition.url} />}
 
       <div className="space-y-3">
-        {manualUpdates.map((update) => {
+        {edition.updates.map((update) => {
           const isOpen = openId === update.id;
           return (
             <div key={update.id} className="border-2 border-gray-200 rounded-lg overflow-hidden">
@@ -130,7 +174,7 @@ const ManualUpdates = ({ onOpen }: { onOpen?: () => void }) => {
                   {isOpen ? '▲' : '▼'}
                 </span>
               </button>
-              <div id={`${update.id}-details`}>{isOpen && <UpdateDetails update={update} />}</div>
+              <div id={`${update.id}-details`}>{isOpen && <UpdateDetails update={update} edition={edition} />}</div>
             </div>
           );
         })}
@@ -139,7 +183,7 @@ const ManualUpdates = ({ onOpen }: { onOpen?: () => void }) => {
       <div className="bg-indigo-50 rounded-lg p-4 flex items-start gap-3">
         <Mail className="w-5 h-5 text-indigo-700 flex-shrink-0 mt-1" />
         <p className="text-indigo-900">
-          Which of these changes is hardest for your home? Tell us at{' '}
+          Which {edition.updates.length > 0 ? 'of these changes' : 'part of this guidance'} is hardest for your home? Tell us at{' '}
           <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold underline hover:text-indigo-700 break-words">
             {CONTACT_EMAIL}
           </a>

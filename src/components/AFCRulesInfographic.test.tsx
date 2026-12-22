@@ -228,11 +228,18 @@ describe('AFCRulesInfographic', () => {
       render(<AFCRulesInfographic />);
       expect(screen.queryByText('October 2026 Manual Updates')).not.toBeInTheDocument();
 
-      fireEvent.click(within(siteNav()).getByText('October 2026 Manual'));
+      fireEvent.click(within(siteNav()).getByText('Manual Updates'));
 
       expect(await screen.findByText('October 2026 Manual Updates')).toBeInTheDocument();
       expect(screen.queryByText('Family Home')).not.toBeInTheDocument();
-      expect(within(siteNav()).getByText('October 2026 Manual').closest('a')).toHaveAttribute('aria-current', 'page');
+      expect(within(siteNav()).getByText('Manual Updates').closest('a')).toHaveAttribute('aria-current', 'page');
+    });
+
+    it('opens an earlier edition directly from a shared link', () => {
+      window.location.hash = '#march-2026-manual';
+      render(<AFCRulesInfographic />);
+      expect(screen.getByText('March 2026 Manual Updates')).toBeInTheDocument();
+      expect(within(siteNav()).getByText('Manual Updates').closest('a')).toHaveAttribute('aria-current', 'page');
     });
 
     it('opens the manual updates directly from a shared link', () => {

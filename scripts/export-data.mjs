@@ -71,7 +71,7 @@ const facilityMeta = {
 const output = {
   meta: {
     title: "Michigan AFC Rules Comparison: November 2025 Unified Ruleset & October 2026 Technical Assistance Manual",
-    version: "1.3.0",
+    version: "1.4.0",
     exportedAt: new Date().toISOString(),
     source: "LARA AFC Ruleset (effective November 3, 2025)",
     sourceUrl: "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bchs/Folder1/AFC-Ruleset-Final.pdf",
