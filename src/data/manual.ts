@@ -15,9 +15,9 @@ export const KEY_HIGHLIGHTS_URL =
   'https://www.michigan.gov/lara/-/media/Project/Websites/lara/bchs/afc/Key-Highlights-of-New-Ruleset.pdf';
 
 /** The manual's cover is unnumbered in both editions, so printed page N is page N + 1 of the PDF. */
-export const pdfPageUrl = (manualUrl: string, page: number): string => `${manualUrl}#page=${page + 1}`;
+export const printedPageUrl = (manualUrl: string, page: number): string => `${manualUrl}#page=${page + 1}`;
 
-export const manualPageUrl = (page: number): string => pdfPageUrl(MANUAL_URL, page);
+export const manualPageUrl = (page: number): string => printedPageUrl(MANUAL_URL, page);
 
 export type GuidanceKind = 'Technical assistance' | 'Indicator' | 'Recommendation';
 

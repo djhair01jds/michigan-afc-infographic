@@ -188,7 +188,7 @@ describe('AFCRulesInfographic', () => {
       const trainingCard = screen.getByText('AFC New Provider Training Required').closest('button');
       fireEvent.click(trainingCard!);
 
-      const pdfLinks = screen.getAllByText('View PDF');
+      const pdfLinks = screen.getAllByText(/PDF page/);
       pdfLinks.forEach(link => {
         expect(link.closest('a')).toHaveAttribute('target', '_blank');
       });
@@ -201,7 +201,7 @@ describe('AFCRulesInfographic', () => {
       const trainingCard = screen.getByText('AFC New Provider Training Required').closest('button');
       fireEvent.click(trainingCard!);
 
-      const pdfLinks = screen.getAllByText('View PDF');
+      const pdfLinks = screen.getAllByText(/PDF page/);
       pdfLinks.forEach(link => {
         expect(link.closest('a')).toHaveAttribute('rel', 'noopener noreferrer');
       });
@@ -276,6 +276,46 @@ describe('AFCRulesInfographic', () => {
 
       expect(screen.getByText('ACTION REQUIRED')).toBeInTheDocument();
       expect(screen.queryByText("What the state's manual adds")).not.toBeInTheDocument();
+    });
+  });
+
+  describe('Rule links', () => {
+    it.each(['Family Home', 'Small Group Home', 'Large Group Home', 'Congregate Facility'])(
+      'opens the ruleset at the right page for every rule cited on %s cards',
+      (facility) => {
+        render(<AFCRulesInfographic />);
+        fireEvent.click(screen.getByText(facility));
+
+        const cards = screen.getAllByRole('heading', { level: 3 }).map((heading) => heading.closest('button')!);
+        cards.filter(Boolean).forEach((card) => {
+          fireEvent.click(card);
+          const panel = screen.getByText(/NEW RULE:/);
+          const cited = panel.textContent!.match(/R 400\.\d+/g)!;
+          const links = within(panel.parentElement!).getAllByRole('link');
+
+          expect(links).toHaveLength(cited.length);
+          links.forEach((link) => {
+            const page = link.textContent!.match(/PDF page (\d+)/)![1];
+            expect(link.getAttribute('href')).toMatch(new RegExp(`AFC-Ruleset-Final\\.pdf#page=${page}$`));
+          });
+        });
+      }
+    );
+
+    it('opens the previous rules at the cited page too', () => {
+      render(<AFCRulesInfographic />);
+      fireEvent.click(screen.getByText('Enhanced Staff Training Requirements').closest('button')!);
+      expect(screen.getByText('R 400.14204, PDF page 11')).toHaveAttribute(
+        'href',
+        '/small_group_home_rules.pdf#page=11'
+      );
+    });
+
+    it('opens the whole document when a card cites no single previous rule', () => {
+      render(<AFCRulesInfographic />);
+      fireEvent.click(screen.getByText('Family Home'));
+      fireEvent.click(screen.getByText('AFC New Provider Training Required').closest('button')!);
+      expect(screen.getByText('Previous rules (whole PDF)')).toHaveAttribute('href', '/family_home_rules.pdf');
     });
   });
 

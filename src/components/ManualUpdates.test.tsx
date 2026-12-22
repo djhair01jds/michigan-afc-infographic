@@ -40,6 +40,17 @@ describe('ManualUpdates', () => {
     expect(screen.queryByText('Key points')).not.toBeInTheDocument();
   });
 
+  it('links every change to its rule in the ruleset', () => {
+    render(<ManualUpdates />);
+    manualUpdates.forEach((update) => {
+      openUpdate(update.title);
+      expect(screen.getByText(new RegExp('PDF page')).closest('a')).toHaveAttribute(
+        'href',
+        expect.stringMatching(/AFC-Ruleset-Final\.pdf#page=\d+$/)
+      );
+    });
+  });
+
   it('ends with an invitation to reply by email', () => {
     render(<ManualUpdates />);
     expect(screen.getByText('hello@jirehdigitalsolutions.com')).toHaveAttribute(
