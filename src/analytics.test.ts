@@ -1,5 +1,5 @@
 import posthog from 'posthog-js';
-import { applyTeamFlag, trackSatisfactionAnswer } from './analytics';
+import { applyTeamFlag, trackFeedback, trackSatisfactionAnswer } from './analytics';
 
 jest.mock('posthog-js', () => ({
   __esModule: true,
@@ -25,6 +25,17 @@ describe('analytics', () => {
     posthog.__loaded = false;
     trackSatisfactionAnswer('yes', 'rules', 'large');
     expect(posthog.capture).not.toHaveBeenCalled();
+  });
+
+  it('sends each feedback message once, even when the widget reports it twice', () => {
+    trackFeedback('Add a print view', 'report-1');
+    trackFeedback('Add a print view', 'report-1');
+    trackFeedback('Add a print view', 'report-2');
+    expect(posthog.capture).toHaveBeenCalledTimes(2);
+    expect(posthog.capture).toHaveBeenCalledWith('feedback_submitted', {
+      message: 'Add a print view',
+      report_id: 'report-1',
+    });
   });
 
   it('marks and unmarks a team browser only when asked', () => {

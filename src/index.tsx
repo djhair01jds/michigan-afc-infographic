@@ -2,7 +2,7 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './index.css';
 import App from './App';
-import { applyTeamFlag } from './analytics';
+import { applyTeamFlag, trackFeedback } from './analytics';
 import * as Sentry from '@sentry/react';
 import posthog from 'posthog-js';
 import { getCLS, getFID, getLCP, getFCP, getTTFB } from 'web-vitals';
@@ -25,6 +25,7 @@ if (process.env.REACT_APP_SENTRY_DSN) {
         messagePlaceholder: 'What went wrong, or what would make this more useful?',
         submitButtonLabel: 'Send Feedback',
         successMessageText: 'Thank you for your feedback!',
+        onSubmitSuccess: ({ message }: { message: string }, reportId: string) => trackFeedback(message, reportId),
       }),
     ],
     tracesSampleRate: 1.0,

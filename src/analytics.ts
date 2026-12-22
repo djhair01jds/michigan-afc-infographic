@@ -19,6 +19,19 @@ export const trackSatisfactionComment = (
   facility: string
 ) => capture('satisfaction_commented', { comment, answer, view, facility });
 
+let lastReportId: string | undefined;
+
+/**
+ * Copies a feedback message to PostHog, which posts it in Slack.
+ * The sender's name and email are left out on purpose: they stay in Sentry.
+ * Sentry's widget calls its success callback twice per report, so repeats of a report are ignored.
+ */
+export const trackFeedback = (message: string, reportId: string) => {
+  if (reportId === lastReportId) return;
+  lastReportId = reportId;
+  capture('feedback_submitted', { message, report_id: reportId });
+};
+
 /**
  * Marks this browser as belonging to the JDS team, so its visits can be left out of the results.
  * Open the site once with ?team=on to mark a browser, or ?team=off to undo it.
