@@ -106,6 +106,14 @@ describe('ManualUpdates', () => {
     ]);
   });
 
+  it('explains where "Must" comes from on every edition with key points', () => {
+    manualEditions.forEach(({ id, updates }) => {
+      const { unmount } = render(<ManualUpdates editionId={id} />);
+      expect(screen.queryAllByText(/can come from the rule itself/)).toHaveLength(updates.length > 0 ? 1 : 0);
+      unmount();
+    });
+  });
+
   it('ends with an invitation to reply by email', () => {
     render(<ManualUpdates />);
     expect(screen.getByText('hello@jirehdigitalsolutions.com')).toHaveAttribute(

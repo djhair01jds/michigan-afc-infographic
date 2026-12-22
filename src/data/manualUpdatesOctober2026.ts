@@ -8,7 +8,7 @@ import { ManualUpdate, PART_7_HOMES } from './manualUpdateTypes';
 export const octoberUpdates: ManualUpdate[] = [
   {
     id: 'update-applicant-paperwork',
-    title: 'Application Paperwork Now Counts',
+    title: 'Following Application Instructions Now Counts',
     rule: 'R 400.623(1)',
     change: 'Tighter for applicants',
     appliesTo: 'Applicants for an original license',
@@ -161,7 +161,7 @@ export const octoberUpdates: ManualUpdate[] = [
     id: 'update-insulin-pens',
     title: 'Storing Insulin Pens Outside the Box',
     rule: 'R 400.675(2)',
-    change: 'Relaxed, with conditions',
+    change: 'Guidance relaxed, with conditions',
     appliesTo: 'Any facility that stores insulin pens',
     summary:
       'A pen may come out of its pharmacy-labeled box so it can be stored at the right temperature. You still have to keep the box.',
@@ -218,7 +218,7 @@ export const octoberUpdates: ManualUpdate[] = [
     change: 'Permitted, but discouraged',
     appliesTo: 'All facility types',
     summary:
-      'You may now prepare doses in another container when a resident is temporarily away. LARA still prefers packaging that avoids moving medication, so read both parts.',
+      "LARA's guidance now says you may prepare doses in another container when a resident is temporarily away. LARA still prefers packaging that avoids moving medication, so read both parts.",
     before: {
       section: 'Technical assistance',
       page: 90,
@@ -250,9 +250,10 @@ export const octoberUpdates: ManualUpdate[] = [
     id: 'update-heating-blankets',
     title: 'Heating Blankets and Heated Mattresses',
     rule: 'R 400.729(4)',
-    change: 'Prohibition reversed',
+    change: 'Guidance reversed',
     appliesTo: PART_7_HOMES,
-    summary: "These went from prohibited to permitted, as long as you follow the manufacturer's instructions.",
+    summary:
+      "LARA's guidance went from prohibiting these to permitting them, as long as you follow the manufacturer's instructions.",
     before: {
       section: 'Technical assistance',
       page: 127,

@@ -106,13 +106,19 @@ const EditionIntro = ({ edition }: { edition: ManualEdition }) => {
         </a>{' '}
         {edition.date}.{' '}
         {previous
-          ? `The rules themselves did not change. These are the ${edition.updates.length} places where the state's guidance about them did, compared with the ${previous.name} edition. Small corrections and link changes are left out.`
+          ? `The rules themselves did not change. These are the ${edition.updates.length} topics where the state's guidance about them did, compared with the ${previous.name} edition. Small corrections and link changes are left out.`
           : 'It is the earliest edition we have found for the November 2025 rules, so there is no earlier one to compare it with.'}
       </p>
       {previous && !isCurrent && (
         <p>
           <strong>Still current:</strong> every passage quoted from this edition appears word for word in the {CURRENT_EDITION.name}{' '}
           manual, and each one links to its page there.
+        </p>
+      )}
+      {previous && (
+        <p>
+          <strong>About “Must”:</strong> in the key points, “Must” and “Must not” can come from the rule itself or from LARA's
+          guidance about it. Read the linked rule to see which.
         </p>
       )}
       {edition.note && <p>{edition.note}</p>}

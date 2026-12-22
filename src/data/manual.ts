@@ -2,6 +2,9 @@
 
 export const MANUAL_EDITION = 'October 7, 2026';
 
+/** When the site's content was last compared with LARA's ruleset and manual. Change it only after a full check. */
+export const LAST_CHECKED = 'December 22, 2026';
+
 export const MANUAL_URL =
   'https://www.michigan.gov/lara/-/media/Project/Websites/lara/bchs/afc/AFC-TA-Manual-10-2026.pdf';
 
