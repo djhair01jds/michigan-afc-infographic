@@ -14,7 +14,7 @@ const views = [
     key: 'manual' as View,
     icon: BookOpen,
     title: 'Manual Updates',
-    description: `${totalUpdates} changes to the state's guidance, up to October 2026`,
+    description: `${totalUpdates} topics where the state's guidance changed, up to October 2026`,
   },
 ];
 

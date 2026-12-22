@@ -106,7 +106,7 @@ const EditionIntro = ({ edition }: { edition: ManualEdition }) => {
         </a>{' '}
         {edition.date}.{' '}
         {previous
-          ? `The rules themselves did not change. These are the ${edition.updates.length} places where the state's guidance about them did, compared with the ${previous.name} edition. Small corrections and link changes are left out.`
+          ? `The rules themselves did not change. These are the ${edition.updates.length} topics where the state's guidance about them did, compared with the ${previous.name} edition. Small corrections and link changes are left out.`
           : 'It is the earliest edition we have found for the November 2025 rules, so there is no earlier one to compare it with.'}
       </p>
       {previous && !isCurrent && (

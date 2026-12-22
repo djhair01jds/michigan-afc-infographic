@@ -19,7 +19,7 @@ const EditionNav = ({ current }: { current: EditionId }) => (
         >
           <span className="block font-semibold">{name}</span>
           <span className="block text-sm text-gray-700">
-            {updates.length > 0 ? `${updates.length} changes` : 'First edition found'}
+            {updates.length > 0 ? `${updates.length} topics` : 'First edition found'}
           </span>
         </a>
       );
