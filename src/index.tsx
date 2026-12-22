@@ -2,7 +2,8 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './index.css';
 import App from './App';
-import { applyTeamFlag, trackFeedback } from './analytics';
+import { applyTeamFlag } from './analytics';
+import { handleFeedbackSent } from './feedback';
 import * as Sentry from '@sentry/react';
 import posthog from 'posthog-js';
 import { getCLS, getFID, getLCP, getFCP, getTTFB } from 'web-vitals';
@@ -22,10 +23,12 @@ if (process.env.REACT_APP_SENTRY_DSN) {
         triggerLabel: 'Report a Bug or Suggest an Improvement',
         triggerAriaLabel: 'Report a Bug or Suggest an Improvement',
         formTitle: 'Report a Bug or Suggest an Improvement',
-        messagePlaceholder: 'What went wrong, or what would make this more useful?',
+        messagePlaceholder:
+          "What went wrong, or what would make this more useful? Please don't include resident names or health details.",
+        emailLabel: 'Email (so we can reply)',
         submitButtonLabel: 'Send Feedback',
-        successMessageText: 'Thank you for your feedback!',
-        onSubmitSuccess: ({ message }: { message: string }, reportId: string) => trackFeedback(message, reportId),
+        successMessageText: 'Feedback sent',
+        onSubmitSuccess: handleFeedbackSent,
       }),
     ],
     tracesSampleRate: 1.0,
