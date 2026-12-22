@@ -19,6 +19,12 @@ if (process.env.REACT_APP_SENTRY_DSN) {
       Sentry.feedbackIntegration({
         colorScheme: "system",
         enableScreenshot: true,
+        triggerLabel: 'Report a Bug or Suggest an Improvement',
+        triggerAriaLabel: 'Report a Bug or Suggest an Improvement',
+        formTitle: 'Report a Bug or Suggest an Improvement',
+        messagePlaceholder: 'What went wrong, or what would make this more useful?',
+        submitButtonLabel: 'Send Feedback',
+        successMessageText: 'Thank you for your feedback!',
       }),
     ],
     tracesSampleRate: 1.0,
@@ -33,8 +39,10 @@ if (process.env.REACT_APP_SENTRY_DSN) {
 // ============================================
 if (process.env.REACT_APP_POSTHOG_KEY) {
   posthog.init(process.env.REACT_APP_POSTHOG_KEY, {
-    api_host: 'https://ph.adultfostercare.net',
-    ui_host: 'https://app.posthog.com',
+    // Send directly to PostHog. The ph.adultfostercare.net proxy returns
+    // Cloudflare error 1014, which blocks every event.
+    api_host: 'https://us.i.posthog.com',
+    ui_host: 'https://us.posthog.com',
     capture_pageview: true,
   });
   applyTeamFlag(window.location.search);
