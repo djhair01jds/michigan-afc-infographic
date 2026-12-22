@@ -77,7 +77,7 @@ const UpdateDetails = ({ update }: { update: ManualUpdate }) => (
 );
 
 /** The October 2026 changes to LARA's guidance, independent of the selected facility type. */
-const ManualUpdates = () => {
+const ManualUpdates = ({ onOpen }: { onOpen?: () => void }) => {
   const [openId, setOpenId] = useState<string | null>(null);
 
   return (
@@ -106,7 +106,10 @@ const ManualUpdates = () => {
           return (
             <div key={update.id} className="border-2 border-gray-200 rounded-lg overflow-hidden">
               <button
-                onClick={() => setOpenId(isOpen ? null : update.id)}
+                onClick={() => {
+                  setOpenId(isOpen ? null : update.id);
+                  onOpen?.();
+                }}
                 aria-expanded={isOpen}
                 aria-controls={`${update.id}-details`}
                 className="w-full p-4 md:p-6 text-left hover:bg-gray-50 transition-colors flex items-start justify-between gap-4"

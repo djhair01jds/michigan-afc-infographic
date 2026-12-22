@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { LucideIcon, AlertTriangle, CheckCircle, Clock, DollarSign, Users, FileText, Shield, Home, Building, Building2, Warehouse, ArrowRight, TrendingUp, Minus, Scale, BookOpen, UserCheck, ClipboardList, GraduationCap, Stethoscope, Bell, UserPlus, Shirt, Tag, Bed, Accessibility } from 'lucide-react';
 import ManualGuidance from './ManualGuidance';
 import ManualUpdates from './ManualUpdates';
+import SatisfactionQuestion from './SatisfactionQuestion';
 import RuleLinks from './RuleLinks';
 import SourceDocuments from './SourceDocuments';
 import ViewNav from './ViewNav';
@@ -34,6 +35,7 @@ const AFCRulesInfographic = () => {
   const view = useHashView();
   const [selectedFacility, setSelectedFacility] = useState<FacilityType>('small');
   const [expandedChange, setExpandedChange] = useState<string | null>(null);
+  const [hasOpenedContent, setHasOpenedContent] = useState(false);
 
   const facilityTypes = {
     family: {
@@ -1150,7 +1152,7 @@ const AFCRulesInfographic = () => {
 
         <ViewNav current={view} />
 
-        {view === 'manual' && <ManualUpdates />}
+        {view === 'manual' && <ManualUpdates onOpen={() => setHasOpenedContent(true)} />}
 
         {view === 'rules' && (
           <>
@@ -1227,7 +1229,10 @@ const AFCRulesInfographic = () => {
                   >
                     {/* Card Header - Always Visible */}
                     <button
-                      onClick={() => setExpandedChange(isExpanded ? null : change.id)}
+                      onClick={() => {
+                        setExpandedChange(isExpanded ? null : change.id);
+                        setHasOpenedContent(true);
+                      }}
                       className="w-full p-6 text-left transition-colors hover:bg-white/50"
                     >
                       <div className="flex items-start justify-between gap-4">
@@ -1330,6 +1335,8 @@ const AFCRulesInfographic = () => {
 
           </>
         )}
+
+        {hasOpenedContent && <SatisfactionQuestion view={view} facility={selectedFacility} />}
 
         {/* Important Notes */}
         <div className="bg-gradient-to-r from-amber-50 to-amber-100 border-2 border-amber-300 rounded-xl p-6">
