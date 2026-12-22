@@ -1,11 +1,17 @@
 import React from 'react';
 import { render, screen, fireEvent, within } from '@testing-library/react';
 import AFCRulesInfographic from './AFCRulesInfographic';
+import { LAST_CHECKED } from '../data/manual';
 
 describe('AFCRulesInfographic', () => {
   describe('Rendering', () => {
     it('renders without crashing', () => {
       render(<AFCRulesInfographic />);
+    });
+
+    it('shows when the content was last checked', () => {
+      render(<AFCRulesInfographic />);
+      expect(screen.getByText(`Last checked against LARA's rules and manual: ${LAST_CHECKED}`)).toBeInTheDocument();
     });
 
     it('renders the main title', () => {

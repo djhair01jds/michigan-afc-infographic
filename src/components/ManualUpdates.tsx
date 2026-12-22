@@ -115,6 +115,12 @@ const EditionIntro = ({ edition }: { edition: ManualEdition }) => {
           manual, and each one links to its page there.
         </p>
       )}
+      {previous && (
+        <p>
+          <strong>About “Must”:</strong> in the key points, “Must” and “Must not” can come from the rule itself or from LARA's
+          guidance about it. Read the linked rule to see which.
+        </p>
+      )}
       {edition.note && <p>{edition.note}</p>}
     </div>
   );
