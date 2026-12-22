@@ -13,7 +13,7 @@ const outPath = join(__dirname, '../afc-rules-data.json');
 const src = readFileSync(srcPath, 'utf8');
 
 // Extract the detailedChanges block
-const startMarker = 'const detailedChanges = {';
+const startMarker = 'const detailedChanges: Record<FacilityType, RuleCard[]> = {';
 const startIdx = src.indexOf(startMarker);
 if (startIdx === -1) throw new Error('Could not find detailedChanges in source');
 
@@ -28,7 +28,7 @@ for (let i = startIdx + startMarker.length - 1; i < src.length; i++) {
   }
 }
 
-let block = src.slice(startIdx + 'const detailedChanges = '.length, endIdx + 1);
+let block = src.slice(startIdx + startMarker.length - 1, endIdx + 1);
 
 // Replace icon component references with their string names (e.g., GraduationCap -> "GraduationCap")
 // Pattern: icon: SomeComponent,
@@ -62,18 +62,18 @@ try {
 
 // Build structured output
 const facilityMeta = {
-  family: { name: "Family Home", capacity: "1-6 residents" },
-  small:  { name: "Small Group Home", capacity: "7-12 residents" },
+  family: { name: "Family Home", capacity: "Up to 6 residents" },
+  small:  { name: "Small Group Home", capacity: "Up to 12 residents" },
   large:  { name: "Large Group Home", capacity: "13-20 residents" },
   congregate: { name: "Congregate Facility", capacity: "21+ residents" }
 };
 
 const output = {
   meta: {
-    title: "Michigan Adult Foster Care (AFC) Rules Update",
-    version: "1.2.0",
+    title: "Michigan AFC Rules Comparison: November 2025 Unified Ruleset & October 2026 Technical Assistance Manual",
+    version: "1.3.0",
     exportedAt: new Date().toISOString(),
-    source: "LARA AFC Ruleset Final (2024)",
+    source: "LARA AFC Ruleset (effective November 3, 2025)",
     sourceUrl: "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bchs/Folder1/AFC-Ruleset-Final.pdf",
     description: "Structured data for all rule changes across AFC facility types, for use in compliance planning and verification."
   },
@@ -100,14 +100,15 @@ for (const [facilityKey, cards] of Object.entries(data)) {
       oldRule: card.oldRule,
       oldRuleUrl: card.oldRuleUrl,
       newRule: card.newRule,
-      newRuleUrl: card.newRuleUrl,
+      newRuleUrl: output.meta.sourceUrl,
       oldText: card.oldText,
       newText: card.newText,
       timeline: card.timeline,
       cost: card.cost,
       action: card.action,
       source: card.source,
-      visual: card.visual
+      visual: card.visual,
+      guidance: card.guidance
     }))
   };
 }

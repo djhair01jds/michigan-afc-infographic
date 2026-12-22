@@ -17,7 +17,10 @@ const path = require('path');
 
 // Configuration
 const CONFIG = {
-  sourceFile: path.join(__dirname, '../src/components/AFCRulesInfographic.tsx'),
+  sourceFiles: [
+    '../src/components/AFCRulesInfographic.tsx',
+    '../src/data/manual.ts',
+  ].map((file) => path.join(__dirname, file)),
   timeout: 30000, // 30 seconds (web.archive.org can be slow)
   retries: 2,
   retryDelay: 2000,
@@ -30,10 +33,10 @@ const VERBOSE = args.includes('--verbose') || args.includes('-v');
 const JSON_OUTPUT = args.includes('--json');
 
 /**
- * Extract all URLs from the source file
+ * Extract all URLs from the source files
  */
-function extractUrls(filePath) {
-  const content = fs.readFileSync(filePath, 'utf-8');
+function extractUrls(filePaths) {
+  const content = filePaths.map((filePath) => fs.readFileSync(filePath, 'utf-8')).join('\n');
 
   // Match URLs in the code (both http and https)
   const urlRegex = /https?:\/\/[^\s"'`,\)]+/g;
@@ -235,10 +238,10 @@ async function main() {
 
   // Extract URLs
   if (!JSON_OUTPUT) {
-    console.log(`Reading: ${CONFIG.sourceFile}`);
+    console.log(`Reading: ${CONFIG.sourceFiles.join(', ')}`);
   }
 
-  const urls = extractUrls(CONFIG.sourceFile);
+  const urls = extractUrls(CONFIG.sourceFiles);
 
   if (!JSON_OUTPUT) {
     console.log(`Found ${urls.length} unique URLs\n`);
