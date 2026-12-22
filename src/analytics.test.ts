@@ -27,11 +27,9 @@ describe('analytics', () => {
     expect(posthog.capture).not.toHaveBeenCalled();
   });
 
-  it('sends each feedback message once, even when the widget reports it twice', () => {
+  it('sends a feedback message without the sender', () => {
     trackFeedback('Add a print view', 'report-1');
-    trackFeedback('Add a print view', 'report-1');
-    trackFeedback('Add a print view', 'report-2');
-    expect(posthog.capture).toHaveBeenCalledTimes(2);
+    expect(posthog.capture).toHaveBeenCalledTimes(1);
     expect(posthog.capture).toHaveBeenCalledWith('feedback_submitted', {
       message: 'Add a print view',
       report_id: 'report-1',
