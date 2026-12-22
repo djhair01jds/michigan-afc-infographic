@@ -49,7 +49,7 @@ export const octoberUpdates: ManualUpdate[] = [
     keyElements: [
       { label: 'Must', text: "The statement is signed by a licensed physician or the physician's designee." },
       { text: 'A designee is authorized by the physician and acts within their own professional scope of practice.' },
-      { text: 'A nurse you employ can still sign if the physician has authorized them and it is within their scope of practice.' },
+      { text: 'The manual does not rule out a nurse you employ, if the physician has authorized them and signing is within their scope of practice.' },
     ],
   },
   {
@@ -139,7 +139,7 @@ export const octoberUpdates: ManualUpdate[] = [
     id: 'update-naloxone',
     title: 'Naloxone Without an Individual Prescription',
     rule: 'R 400.675(1)',
-    change: 'Obstacle removed',
+    change: 'Option explained',
     appliesTo: 'All facility types',
     summary:
       "LARA now explains that naloxone can be obtained for emergencies under the state's standing order. The manual does not require you to stock it.",
@@ -204,6 +204,7 @@ export const octoberUpdates: ManualUpdate[] = [
       },
     ],
     keyElements: [
+      { text: 'This also covers a change in how often or at what time the medication is given.' },
       { label: 'Must', text: 'Get a clear written order with the new instructions that authorizes using the medication already dispensed.' },
       { label: 'Must', text: 'Update the medication administration record, and have staff follow it and the current order.' },
       { label: 'Must not', text: 'Remove, alter or replace the pharmacy label.' },
