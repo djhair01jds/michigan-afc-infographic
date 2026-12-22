@@ -1,42 +1,11 @@
+import { ManualUpdate, PART_7_HOMES } from './manualUpdateTypes';
+
 /**
  * What LARA changed between the June 3 and October 7, 2026 editions of the
  * AFC Technical Assistance Manual. `quote` text is copied exactly from the manual.
  */
 
-export type GuidanceSection = 'Technical assistance' | 'Indicators' | 'Recommendations';
-
-export interface ManualQuote {
-  section: GuidanceSection;
-  /** Printed page number in the October edition, or in the June edition for `before`. */
-  page: number;
-  quote: string;
-}
-
-export interface KeyElement {
-  label?: 'Must' | 'Must not' | 'May' | 'Should' | 'Recommended' | 'Assessed';
-  text: string;
-}
-
-export interface ManualUpdate {
-  id: string;
-  title: string;
-  rule: string;
-  /** Short description of the direction of the change, shown as a badge. */
-  change: string;
-  appliesTo: string;
-  summary: string;
-  before: ManualQuote | null;
-  after: ManualQuote[];
-  keyElements: KeyElement[];
-  /** Lists the manual gives as part of the change. */
-  lists?: { heading: string; items: string[] }[];
-  note?: string;
-}
-
-const PART_7_HOMES =
-  'Family homes, and small group homes with 6 or fewer residents, licensed after March 27, 1980';
-
-export const manualUpdates: ManualUpdate[] = [
+export const octoberUpdates: ManualUpdate[] = [
   {
     id: 'update-applicant-paperwork',
     title: 'Application Paperwork Now Counts',

@@ -32,7 +32,7 @@ interface RuleCard {
 }
 
 const AFCRulesInfographic = () => {
-  const view = useHashView();
+  const { view, edition } = useHashView();
   const [selectedFacility, setSelectedFacility] = useState<FacilityType>('small');
   const [expandedChange, setExpandedChange] = useState<string | null>(null);
   const [hasOpenedContent, setHasOpenedContent] = useState(false);
@@ -1152,7 +1152,7 @@ const AFCRulesInfographic = () => {
 
         <ViewNav current={view} />
 
-        {view === 'manual' && <ManualUpdates onOpen={() => setHasOpenedContent(true)} />}
+        {view === 'manual' && <ManualUpdates editionId={edition} onOpen={() => setHasOpenedContent(true)} />}
 
         {view === 'rules' && (
           <>
@@ -1354,7 +1354,7 @@ const AFCRulesInfographic = () => {
                 <li>Click any card to see what changed and where it comes from</li>
                 <li>This knowledge resource sponsored by <a href="https://jirehdigitalsolutions.com/" target="_blank" rel="noopener noreferrer" className="text-amber-900 font-semibold hover:text-amber-700 underline">Jireh Digital Solutions</a></li>
               </ul>
-              <p className="text-xs text-amber-600 text-right mt-2">v1.3.0</p>
+              <p className="text-xs text-amber-600 text-right mt-2">v1.4.0</p>
             </div>
           </div>
         </div>

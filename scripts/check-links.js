@@ -20,6 +20,7 @@ const CONFIG = {
   sourceFiles: [
     '../src/components/AFCRulesInfographic.tsx',
     '../src/data/manual.ts',
+    '../src/data/manualEditions.ts',
   ].map((file) => path.join(__dirname, file)),
   timeout: 30000, // 30 seconds (web.archive.org can be slow)
   retries: 2,
