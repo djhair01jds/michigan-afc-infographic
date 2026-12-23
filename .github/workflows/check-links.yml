@@ -8,6 +8,11 @@ on:
   # Allow manual trigger from GitHub UI
   workflow_dispatch:
 
+# The default token is read-only, so filing the broken links issue needs this
+permissions:
+  contents: read
+  issues: write
+
 jobs:
   check-links:
     runs-on: ubuntu-latest
